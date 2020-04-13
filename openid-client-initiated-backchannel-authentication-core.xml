@@ -2,7 +2,6 @@
 <?xml-stylesheet type='text/xsl' href='http://xml.resource.org/authoring/rfc2629.xslt' ?>
 <!DOCTYPE rfc SYSTEM 'rfc2629.dtd' [
   <!ENTITY OpenID.Core PUBLIC '' 'https://openid.net/bibxml/reference.OpenID.Core.xml'>
-  <!ENTITY OpenID.Registration PUBLIC '' 'https://openid.net/bibxml/reference.OpenID.Registration.xml'>
 ]>
 <!--
   NOTE:  This XML file is input used to produce the authoritative copy of an
@@ -14,7 +13,7 @@
   document and not a private document, as the private="..." declaration could
   be taken to indicate.
 -->
-<rfc category="std" docName="draft-mobile-client-initiated-backchannel-authentication-06" ipr="none">
+<rfc category="std" docName="openid-client-initiated-backchannel-authentication-core-04" ipr="none">
 
   <?rfc toc="yes" ?>
   <?rfc tocdepth="5" ?>
@@ -26,7 +25,7 @@
   
   <front>
     <title abbrev="CIBA">
-            OpenID Connect MODRNA Client Initiated Backchannel Authentication Flow 1.0</title>
+            OpenID Connect Client Initiated Backchannel Authentication Flow - Core 1.0 draft-04</title>
 
 
     <author fullname="Gonzalo Fernandez Rodriguez" initials="G." surname="Fernandez">
@@ -66,17 +65,20 @@
 
 
 
-    <date day="10" month="January" year="2018"/>
+    <date />
     
     <workgroup>OpenID Mobile Profile Working Group</workgroup>
 
     <abstract>    
       <t>
-        OpenID Connect MODRNA Client Initiated Backchannel Authentication Flow 1.0 is an authentication
-        flow like OpenID Connect. Unlike OpenID Connect there is a
-        direct Relying Party to OpenID Provider communication without redirects through the user's browser.
-        This specification allows a Relying Party that knows the user's identifier to obtain tokens from the
-        OpenID Provider. The user consent is given at the user's Authentication Device mediated by the OpenID Provider.
+        OpenID Connect Client Initiated Backchannel Authentication Flow is an authentication
+        flow like OpenID Connect. However, unlike OpenID Connect, there is direct Relying Party to OpenID
+        Provider communication without redirects through the user's browser. This specification has the concept 
+        of a Consumption Device (on which the user interacts with the Relying Party) and an Authentication Device (on 
+        which the user authenticates with the OpenID Provider and grants consent). This specification allows a 
+        Relying Party that has an identifier for a user to obtain tokens from the OpenID Provider. The user 
+        starts the flow with the Relying Party at the Consumption Device, but authenticates and grants consent on the 
+        Authentication Device.
       </t>
     </abstract>
   </front>
@@ -91,26 +93,26 @@
       <t>
         In all of these flows initiated by the RP, the end-user interaction from the consumption device is 
         required and, they are based on HTTP redirection mechanisms. However, some use cases not covered by
-        these flows have been raised, where the RP needs to be the initiator of the user authentication flow and the end-user interaction
+        these flows have been raised, where the RP needs to be the initiator of the user authentication flow and end-user interaction
         from the consumption device is not needed.
       </t>
       <t>
-        The MODRNA Client Initiated Backchannel Authentication Flow specifies a new authentication flow,
-        by means of which the RP's that know the user identifier they want to authenticate (e-mail, phone number),
-        will be able to initiate an interaction flow to authenticate their users without having end-user interaction
-        from the consumption device. The flow is a direct communication from the Client to the OpenID Provider without redirect through the
-        user's browser (consumption device).
+        Client Initiated Backchannel Authentication (CIBA) is a new authentication flow
+        in which RPs, that can obtain a valid identifier for the user they want to authenticate, will be able to
+        initiate an interaction flow to authenticate their users without having end-user interaction
+        from the consumption device. The flow involves direct communication from the Client to the OpenID Provider 
+        without redirect through the user's browser (consumption device).
       </t>
       <t>
         This specification does not change the semantics of the OpenID Connect Authentication flow.
         It introduces a new endpoint to which the authentication request is posted.
-        It introduces a new asynchronous method for authentication result delivery.
+        It introduces a new asynchronous method for authentication result notification or delivery.
         It does not introduce new scope values nor does it change the semantics of standard OpenID Connect parameters.
       </t>
       <t>
-        <spanx style="strong">Remark:</spanx> As the user has no consumption device through which the user is interacting with the Client, 
-        this flow will not cause any user credentials to go through the RP. So it should be highlighted that traditional username/password 
-        authentication could not be used because only out-band mechanisms will work in conjunction with this flow.
+        As the user does not provide authentication credentials directly to the consumption device, supporting this 
+        flow requires the to OP have some mechanism of initiating user authentication out-of-band from the interaction 
+        with the consumption device.
       </t>
       <section anchor="rnc" title="Requirements Notation and Conventions">
         <t>
@@ -139,11 +141,11 @@
         <list style="hanging">
           <t hangText="Consumption Device (CD)">
             The Consumption Device is the device that helps the user consume the service.
-            In CIBA use cases the user is not necessarily in control of the CD but the CD is in the control
-            of an SP agent (e.g. at a bank teller) or the CD is an SP controlled device (e.g. a petrol pump).
+            In the CIBA use case, the user is not necessarily in control of the CD. For example, the CD may be in the control
+            of an RP agent (e.g. at a bank teller) or may be an RP controlled device (e.g. a petrol pump).
           </t>
           <t hangText="Authentication Device (AD)">
-            A mobile device on which the user will authenticate the actual login.
+            The device on which the user will authenticate and authorize the request, often a smartphone. 
           </t>
         </list>
       </t>
@@ -151,7 +153,7 @@
     <section anchor="overview" title="Overview">
       <t>
         Client Initiated Backchannel Authentication (CIBA) enables a Client to initiate the authentication of an end-user 
-        by means of out-band mechanisms.                 
+        by means of out-of-band mechanisms.
       </t>
       <t>
       <list style="numbers">
@@ -165,7 +167,7 @@
 		    </t>
 		    <t>
           The Client will receive the ID Token, Access Token and optionally Refresh Token by means of either the Poll,  
-          Ping or Push modes, this choice MUST be established by the Client at the registration time.
+          Ping or Push modes, this choice MUST be established by the Client at registration time.
           <list style="hanging">
            <t hangText="Poll Mode">
               When configured in Poll mode, the Client will poll the token endpoint to get a response with the tokens. 
@@ -189,27 +191,31 @@
    <t>
       <list style="hanging">
         <t hangText="Grant Type">
-          This specification introduces the backchannel request grant type (an extension grant type as defined by 
+          This specification introduces the CIBA grant type (an extension grant type as defined by
           Section 4.5 of <xref target="RFC6749">OAuth 2.0</xref>) with the value: 
-          <spanx style="verb">urn:openid:params:modrna:grant-type:backchannel_request</spanx>
+          <spanx style="verb">urn:openid:params:grant-type:ciba</spanx>
         </t>
         <t hangText="OpenID Provider Metadata">
-          OPs supporting the ping or poll modes of CIBA SHOULD include the backchannel request grant type in the <spanx style="verb">grant_types_supported</spanx> field of their discovery metadata
-          and SHOULD publish the supported token delivery modes for clients using CIBA. The location of an OP's Backchannel Authentication Endpoint SHOULD be published in metadata.
-          OPs that support signed authentication request SHOULD publish the algorithms supported for signature verification.
-          The following authorization server metadata parameters are introduced by this specification:
+          The following authorization server metadata parameters are introduced by this specification for OPs
+          publishing their support of the CIBA flow and details thereof.
         </t>
         <t>
           <list style="symbols">
-            <t><spanx style="verb">backchannel_token_delivery_modes_supported</spanx>: a JSON array containing one or more of the
-            following values <spanx style="verb">poll</spanx>, <spanx style="verb">ping</spanx> and <spanx style="verb">push</spanx>.</t>
-            <t><spanx style="verb">backchannel_authentication_endpoint</spanx>: URL of the OP's Backchannel Authentication Endpoint
+            <t><spanx style="verb">backchannel_token_delivery_modes_supported</spanx>: REQUIRED. JSON array containing one or more of the
+            following values: <spanx style="verb">poll</spanx>, <spanx style="verb">ping</spanx> and <spanx style="verb">push</spanx>.</t>
+            <t><spanx style="verb">backchannel_authentication_endpoint</spanx>: REQUIRED. URL of the OP's Backchannel Authentication Endpoint
               as defined in <xref target="auth_backchannel_endpoint"/>.</t>
             <t><spanx style="verb">backchannel_authentication_request_signing_alg_values_supported</spanx>:
-              JSON array containing a list of the JWS signing algorithms (alg values) supported by the OP for signed authentication requests,
+              OPTIONAL. JSON array containing a list of the JWS signing algorithms (alg values) supported by the OP for signed authentication requests,
               which are described in <xref target="signed_auth_request"/>.
               If omitted, signed authentication requests are not supported by the OP.</t>
+            <t><spanx style="verb">backchannel_user_code_parameter_supported</spanx>:
+            OPTIONAL. Boolean value specifying whether the OP supports use of the <spanx style="verb">user_code</spanx> parameter, with true indicating support. If omitted, the default value is false.
+            </t>
           </list>
+        </t>
+        <t>
+          The CIBA grant type is used in the <spanx style="verb">grant_types_supported</spanx> field of discovery metadata for OPs that support the ping or poll delivery modes.
         </t>
         <t>
           The supported client authentication methods and, when applicable, the associated JWS signing
@@ -220,21 +226,25 @@
 
         <t hangText="Client Metadata">
           Clients registering to use CIBA MUST indicate a token delivery mode. When using the ping or poll mode, the Client MUST
-          include the backchannel grant type in the "grant_types" field and MUST also register a client notification
+          include the CIBA grant type in the "grant_types" field. When using the ping or push mode, the Client MUST register a client notification
           endpoint. Clients intending to send signed authentication requests MUST register the signature algorithm that will be used.
           The following parameters are introduced by this specification:
         </t>
         <t>
           <list style="symbols">
-            <t><spanx style="verb">backchannel_token_delivery_mode</spanx>: REQUIRED - one of the following values <spanx style="verb">poll</spanx>, 
+            <t><spanx style="verb">backchannel_token_delivery_mode</spanx>: REQUIRED. One of the following values: <spanx style="verb">poll</spanx>,
             <spanx style="verb">ping</spanx> or <spanx style="verb">push</spanx>.</t>
-            <t><spanx style="verb">client_notification_endpoint</spanx>: REQUIRED if the token delivery mode is set to 
+            <t><spanx style="verb">backchannel_client_notification_endpoint</spanx>: REQUIRED if the token delivery mode is set to
             <spanx style="verb">ping</spanx> or <spanx style="verb">push</spanx>. This is the endpoint to which the OP will post a notification after a successful or failed end-user authentication.
             It MUST be an HTTPS URL.
             </t>
             <t><spanx style="verb">backchannel_authentication_request_signing_alg</spanx>:
-            The JWS algorithm <spanx style="verb">alg</spanx> value that the Client will use for signing authentication request, as described in <xref target="signed_auth_request"/>.
+            OPTIONAL. The JWS algorithm <spanx style="verb">alg</spanx> value that the Client will use for signing authentication request, as described in <xref target="signed_auth_request"/>.
             When omitted, the Client will not send signed authentication requests.</t>
+            <t><spanx style="verb">backchannel_user_code_parameter</spanx>:
+            OPTIONAL. Boolean value specifying whether the Client supports the <spanx style="verb">user_code</spanx> parameter. If omitted, the default value is false.
+            This parameter only applies when OP parameter <spanx style="verb">backchannel_user_code_parameter_supported</spanx> is true.
+            </t>
           </list>
         </t>
         <t>
@@ -245,44 +255,77 @@
 
 
     
-            <t hangText="Polling and Pairwise Identifiers">
-              The downside of using the polling mechanism to get the tokens is that is not possible to use Pairwise Pseudonymous Identifiers (PPIDs)
-              unless the Client registers a URI that is of its ownership and uses it during the authentication process in order to verify that
-              such URI belongs to the Client and so it can be considered as a "sector_identifier_uri" to generate the PPIDs.
+            <t hangText="Poll and Ping Modes with Pairwise Identifiers">
+              In order to use the Poll or Ping mode with Pairwise Pseudonymous Identifiers (PPIDs),
+              the Client needs to register a URI that is of its ownership and use it during the authentication process in a way that demonstrates 
+              that the URI belongs to it, which allows the OP to consider the host component of that URI as the Sector Identifier for the pairwise 
+              identifier calculation per <eref target="https://openid.net/specs/openid-connect-core-1_0.html#PairwiseAlg">Section 8.1 of OpenID 
+              Connect Core</eref>.
             </t>
             <t>
-              The only way that CIBA generates Pairwise Pseudonymous Identifiers is by providing a "jwks_uri" at the registration phase when the
-              "urn:openid:params:modrna:grant-type:backchannel_request" grant type is registered. In that way the OpenID Provider will have a URI to set as a "sector_identifier_uri" and
-              it will utilize it to generate the PPIDs. So, whenever the OpenID Provider receives a dynamic registration request it MUST check if a valid
-              "jwks_uri" is set when the backchannel request grant type is present in the list of the grant types required.
-
-              If a "sector_identifier_uri" is explicitly provided, then the "jwks_uri" must be included in the list of URIs pointed by "sector_identifier_uri".
+               In OpenID Connect Core the <spanx style="verb">sector_identifier_uri</spanx> contains a document with a 
+               list of <spanx style="verb">redirect_uris</spanx> and the Sector Identifier is defined as either 
+               the host component of the <spanx style="verb">sector_identifier_uri</spanx> or if this is not provided 
+               then the host component of the <spanx style="verb">redirect_uri</spanx>.  
             </t>            
+
             <t>
-              But having registered a "jwks_uri" is not enough to use PPIDs, Client needs somehow to demonstrate that such "jwks_uri" belongs to it.
-              It is therefore MANDATORY for the Client to authenticate the token endpoint using one of the following two mechanisms:
+              In CIBA Poll and Ping modes the <spanx style="verb">jwks_uri</spanx> is used in place of the 
+              <spanx style="verb">redirect_uri</spanx>. In CIBA Push mode the 
+              <spanx style="verb">backchannel_client_notification_endpoint</spanx> is used in place of the 
+              <spanx style="verb">redirect_uri</spanx>. In situations where the PPID must be shared among 
+              multiple RPs, then a <spanx style="verb">sector_identifier_uri</spanx> can be registered. 
+              This specification extends the purpose of the <spanx style="verb">sector_identifier_uri</spanx> such 
+              that it can contain <spanx style="verb">jwks_uris</spanx> and 
+              <spanx style="verb">backchannel_client_notification_endpoints</spanx> as well as 
+              <spanx style="verb">redirect_uri</spanx>.
+            </t>
+
+            <t>
+              In order to support Pairwise Pseudonymous Identifiers in Ping and Poll modes, the RP must 
+              provide either a <spanx style="verb">sector_identifier_uri</spanx> or a <spanx style="verb">jwks_uri</spanx> 
+              at the registration phase when the <spanx style="verb">urn:openid:params:grant-type:ciba</spanx> 
+              grant type is registered. In that way the OpenID Provider can use the host component of the 
+              <spanx style="verb">sector_identifier_uri</spanx> or <spanx style="verb">jwks_uri</spanx> as 
+              the Sector Identifier to generate the PPIDs for the Client. 
+            </t>
+
+            <t>
+              When an OpenID Provider that supports PPIDs receives a dynamic registration request for a Client that 
+              indicates that it wishes to use the Poll or Ping CIBA modes, it MUST check if a valid 
+              <spanx style="verb">jwks_uri</spanx> is set when the <spanx style="verb">subject_type</spanx> 
+              is <spanx style="verb">pairwise</spanx>. If a <spanx style="verb">sector_identifier_uri</spanx> 
+              is explicitly provided, then the <spanx style="verb">jwks_uri</spanx> must be included in the 
+              list of URIs pointed to by the <spanx style="verb">sector_identifier_uri</spanx>.
+            </t>            
+
+            <t>
+              But having registered a "jwks_uri" is not enough to use PPIDs, Client needs somehow to demonstrate that such "jwks_uri" belongs to it,
+              which can be accomplished by proving possession of a private key corresponding to one of the public keys published at the "jwks_uri".
+              Such proof can be demonstrated with signed authentication requests using the asymmetric keys provided by the "jwks_uri" or
+              by authenticating to the OP using one of the following two mechanisms in conjunction with a key from its "jwks_uri":
               <vspace />
               <vspace />
               <list style="numbers">
                 <t>
-                  Using the <eref target="https://tools.ietf.org/html/draft-ietf-oauth-mtls#section-2.1">PKI Mutual TLS OAuth Client Authentication Method</eref> as defined in section 2.1 of
-                  <xref target="I-D.ietf-oauth-mtls"/>
+                  Using the <eref target="https://tools.ietf.org/html/rfc8705#section-2.2">Self-Signed Certificate Mutual TLS OAuth Client Authentication Method</eref> as defined in section 2.2 of
+                  <xref target="RFC8705"/>.
                 </t> 
                 <t>
                   Using the private_key_jwt method as per the section 9 <eref target="https://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication">Client Authentication</eref>
-                  of the <xref target="OpenID.Core"/>, otherwise it MUST respond with an invalid_request error.
+                  of <xref target="OpenID.Core"/>.
                 </t> 
               </list>
-              Signed authentication request with the asymmetric keys provided by the "jwks_uri" are OPTIONAL.
             </t>
 
-            <t hangText="Ping and Push Modes with Pairwise Identifiers">
-              When using Ping or Push modes, the PPIDs will use the "client_notification_endpoint" as a "sector_identifier_uri". In case a "sector_identifier_uri"
-              is explicitly provided, then the "client_notification_endpoint" must be included in the list of URIs pointed by "sector_identifier_uri".
+            <t hangText="Push Mode with Pairwise Identifiers">
+              When using the Push mode, the PPIDs will use the host component of the "backchannel_client_notification_endpoint" as the Sector Identifier. 
+              In case a "sector_identifier_uri" is explicitly provided, then the "backchannel_client_notification_endpoint" must be included in the 
+              list of URIs pointed to by the "sector_identifier_uri".
             </t>      
         </list>
         <figure>
-          <preamble>The following is a non-normative example from a dynamic registration request that contains the backchannel request grant type
+          <preamble>The following is a non-normative example from a dynamic registration request that contains the CIBA grant type
           as required and a "jwks_uri" (with line wraps within values for display purposes only).
           </preamble>
           <artwork>
@@ -299,11 +342,9 @@
         "logo_uri": "https://client.example.org/logo.png",
         "subject_type": "pairwise",
         "token_endpoint_auth_method": "private_key_jwt",
-        "grant_types": ["urn:openid:params:modrna:grant-type:backchannel_request"],
+        "grant_types": ["urn:openid:params:grant-type:ciba"],
         "backchannel_token_delivery_mode": "poll",
         "jwks_uri": "https://client.example.org/my_public_keys.jwks",
-        "userinfo_encrypted_response_alg": "RSA1_5",
-        "userinfo_encrypted_response_enc": "A128CBC-HS256",
         "contacts": ["ve7jtb@example.org", "mary@example.org"]
     }
                 ]]>
@@ -340,7 +381,7 @@
         |        |                                               |        |
         |        |  +--------+                                   |        |
         |        |  |        |                                   |        |
-        | Client |  |   AD   |&lt;--(2) User interactions ---------&gt;|   OP   |
+        | Client |  |   AD   |&lt;--(2) User interactions----------&gt;|   OP   |
         |        |  |        |                                   |        |
         |        |  +--------+                                   |        |
         |        |                                               |        |
@@ -365,7 +406,7 @@
         |        |                                               |        |
         |        |  +--------+                                   |        |
         |        |  |        |                                   |        |
-        | Client |  |  AD    |&lt;--(2) User interactions_---------&gt;|   OP   |
+        | Client |  |  AD    |&lt;--(2) User interactions----------&gt;|   OP   |
         |        |  |        |                                   |        |
         |        |  +--------+                                   |        |
         |        |                                               |        |
@@ -388,18 +429,18 @@
         |        |                                               |        |
         |        |  +--------+                                   |        |
         |        |  |        |                                   |        |
-        | Client |  |  AD    |&lt;--(2) User interactions ---------&gt;|   OP   |
+        | Client |  |  AD    |&lt;--(2) User interactions----------&gt;|   OP   |
         |        |  |        |                                   |        |
         |        |  +--------+                                   |        |
         |        |                                               |        |
-        |        |&lt;---(3) CIBA Push Callback --------------------|        |
+        |        |&lt;---(3) CIBA Push Callback---------------------|        |
         |        |                                               |        |
         +--------+                                               +--------+
         </artwork>
       </figure>
     </section>
 
-    <section title='Examples of Use Cases'>
+    <section title='Example Use Cases'>
         <t>The following use cases are non-normative examples to illustrate the usage of this specification.</t>
         <t>
         <list style="numbers">
@@ -408,6 +449,9 @@
         about the user like "phone_number" and "phone_number_verified".
         </t>
         <t>A bank teller wants to authenticate a customer in a bank branch - using CIBA for authentication in a face-to-face scenario.
+        </t>
+        <t>
+          A user wants to use their smartphone to authorize a payment they are making at a point of sale terminal.
         </t>
         </list>
         </t>
@@ -426,7 +470,7 @@
 
       <section anchor="auth_request" title="Authentication Request">
         <t>
-          MODRNA Client Initiated Backchannel Authentication defines an authentication request that is requested directly from
+          Client Initiated Backchannel Authentication defines an authentication request that is requested directly from
           the Client to the OpenID Provider without going through the user's browser. The Client MUST send an authentication 
           request to the OpenID Provider by building an "HTTP POST" request that will take to the OpenID Provider all the 
           information needed to authenticate the user without asking them for their identifier.      
@@ -435,9 +479,15 @@
           The Client MUST authenticate to the Backchannel Authentication Endpoint using the authentication method registered for its 
           client_id, such as the authentication methods from Section 9 of <xref target="OpenID.Core"/> or authentication methods
           defined by extension in other specifications.
+          Note that there's some potential ambiguity around the appropriate audience value to use when JWT client assertion
+          based authentication is employed. To address that ambiguity
+          the Issuer Identifier of the OP SHOULD be used as the value of the audience.
+          In order to facilitate interoperability the OP MUST accept its Issuer Identifier,
+          Token Endpoint URL, or Backchannel Authentication Endpoint URL as values that identify it as an intended
+          audience.
         </t>
         <t>
-          An authentication request is composed of the following parameters:
+          An authentication request is composed of the following parameters and MAY contain additional parameters defined by extension or profile:
         </t>
         <t>
           <list style="hanging">
@@ -445,25 +495,30 @@
               REQUIRED.
               The scope of the access request as described by Section 3.3 of <xref target="RFC6749"/>.
               OpenID Connect implements authentication as an extension to OAuth 2.0 by including the
-              <spanx style="verb">openid</spanx> scope value in the authorization requests.
-              CIBA authentication requests MUST therefore contain the <spanx style="verb">openid</spanx> value
-              and the behavior is entirely unspecified, if the <spanx style="verb">openid</spanx> scope value is not present.
+              <spanx style="verb">openid</spanx> scope value in the authorization requests. Consistent with that,
+              CIBA authentication requests MUST therefore contain the <spanx style="verb">openid</spanx> scope value.
+              The behavior when the <spanx style="verb">openid</spanx> scope value is not present is left unspecified by this document,
+              thus allowing for the potential definition of the behavior in a non OpenID context, such as an OAuth authorization flow.
               Other scope values MAY be present, including but not limited to the
               <spanx style="verb">profile</spanx>, <spanx style="verb">email</spanx>, <spanx style="verb">address</spanx>
-              and <spanx style="verb">phone</spanx> scope values from Section 5.4 of <xref target="OpenID.Core"/>, .
+              and <spanx style="verb">phone</spanx> scope values from Section 5.4 of <xref target="OpenID.Core"/>.
             </t>
             <t hangText="client_notification_token">
               REQUIRED if the Client is registered to use Ping or Push modes. 
               It is a bearer token provided by the Client that will be used by the OpenID Provider to authenticate the callback request to the Client.
               The length of the token MUST NOT exceed 1024 characters and it MUST conform to the syntax for Bearer credentials as defined in Section 2.1 of <xref target="RFC6750"/>.
-              Clients should ensure that it contains sufficient entropy (at least 128 bits) or be otherwise protected such as to make
-              brute force guessing or forgery of a valid token computationally infeasible.
+              Clients MUST ensure that it contains sufficient entropy (a minimum of 128 bits while 160 bits is recommended) to make
+              brute force guessing or forgery of a valid token computationally infeasible - the means of achieving this are implementation specific,
+              with possible approaches including secure pseudorandom number generation or cryptographically secured self-contained tokens.
             </t>
             <t hangText="acr_values">
               OPTIONAL. Requested Authentication Context Class Reference values.
               Space-separated string that specifies the acr values that the OpenID Provider is being requested to use for
               processing this Authentication Request, with the values appearing in order of preference.
-              The Authentication Context Class satisfied by the authentication performed is returned as the acr Claim Value of the ID Token.
+              The actual means of authenticating the end-user, however, are ultimately at the discretion of the OP and
+              the Authentication Context Class satisfied by the authentication performed is returned as the <spanx style="verb">acr</spanx> Claim Value of the ID Token.
+              When the <spanx style="verb">acr_values</spanx> parameter is present in the authentication request, it is highly RECOMMENDED that the resulting ID Token
+              contain an <spanx style="verb">acr</spanx> Claim.
             </t>
 
             <t hangText="login_hint_token">
@@ -477,7 +532,7 @@
               OPTIONAL.
               An ID Token previously issued to the Client by the OpenID Provider being passed back as a hint to identify
               the end-user for whom authentication is being requested.
-              If the ID Token received by the Client from the OP was encrypted, to use it as an id_token_hint,
+              If the ID Token received by the Client from the OP was asymmetrically encrypted, to use it as an id_token_hint,
               the client MUST decrypt the encrypted ID Token to extract the signed ID Token contained in it.
             </t> 
             <t hangText="login_hint">
@@ -493,15 +548,29 @@
               to interlock them together for the transaction by way of a visual cue for the end-user. This interlocking message
               enables the end-user to ensure that the action taken on the authentication device is related to the
               request initiated by the consumption device.
-              The value SHOULD contain a random value (e.g. a transactional approval code) of reasonable entropy.
-              Because the devices may have limited display abilities and the message is intending for visual inspection by the end-user,
+              The value SHOULD contain something that enables the end-user to reliably discern that the transaction is related across the consumption device and the authentication device,
+              such as a random value of reasonable entropy (e.g. a transactional approval code).
+              Because the various devices involved may have limited display abilities and the message is intending for visual inspection by the end-user,
               the <spanx style="verb">binding_message</spanx> value
               SHOULD be relatively short and use a limited set of plain text characters.
+              The <spanx style="verb">invalid_binding_message</spanx> defined in <xref target="auth_error_response"/> is used in the case
+              that it is necessary to inform the Client that the provided <spanx style="verb">binding_message</spanx> is unacceptable.
+            </t>
+            <t hangText="user_code">
+              OPTIONAL. A secret code, such as password or pin, known only to the user but verifiable by the OP. The code is used to authorize sending an authentication request to user's authentication device. 
+              This parameter should only be present if client registration parameter <spanx style="verb">backchannel_user_code_parameter</spanx> indicates support for user code.
+            </t>
+            <t hangText="requested_expiry">
+              OPTIONAL. A positive integer allowing the client to request the <spanx style="verb">expires_in</spanx> value for
+              the <spanx style="verb">auth_req_id</spanx> the server will return.
+              The server MAY use this value to influence the lifetime of the authentication request and is encouraged
+              to do so where it will improve the user experience, for example by terminating the authentication when as it knows
+              the client is no longer interested in the result.
             </t>
           </list>
         </t>
         <t>
-          As the CIBA flow does not have an interaction with the end-user through a consumption device,
+          As in the CIBA flow the OP does not have an interaction with the end-user through the consumption device,
           it is REQUIRED that the Client provides one (and only one) of the hints specified above in the authentication request, that is "login_hint_token", 
           "id_token_hint" or "login_hint".
         </t>
@@ -510,6 +579,10 @@
           HTTP <spanx style='verb'>POST</spanx> method with the aforementioned
           parameters in the <spanx style='verb'>application/x-www-form-urlencoded</spanx>
           format and a character encoding of UTF-8 in the HTTP request entity-body.
+          When applicable, additional parameters required by the given client authentication method
+          are also included (e.g. JWT assertion based client authentication uses
+          <spanx style="verb">client_assertion</spanx> and <spanx style="verb">client_assertion_type</spanx>
+          while Mutual TLS client authentication uses <spanx style="verb">client_id</spanx>).
         </t>
         <figure>
           <preamble>The following is a non-normative example of an authentication request (with line wraps within values for display purposes only):
@@ -518,35 +591,40 @@
        <![CDATA[
    POST /bc-authorize HTTP/1.1
    Host: server.example.com
-   Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW
    Content-Type: application/x-www-form-urlencoded
 
-   scope=openid&
+   scope=openid%20email%20example-scope&
    client_notification_token=8d67dc78-7faa-4d41-aabd-67707b374255&
-   acr_values=mod-mf&
-   login_hint_token=eyJhbGciOiJSU0EtT0FFUCIsImVuYyI6IkEyNTZHQ00ifQ.
-   OKOawDo13gRp2ojaHV7LFpZcgV7T6DVZKTyKOMTYUmKoTCVJRgckCL9kiMT03JGe
-   ipsEdY3mx_etLbbWSrFr05kLzcSr4qKAq7YN7e9jwQRb23nfa6c9d-StnImGyFDb
-   Sv04uVuxIp5Zms1gNxKKK2Da14B8S4rzVRltdYwam_lDp5XnZAYpQdb76FdIKLaV
-   mqgfwX7XWRxv2322i-vDxRfqNzo_tETKzpVLzfiwQyeyPGLBIO56YJ7eObdv0je8
-   1860ppamavo35UgoRdbYaBcoh9QcfylQr66oc6vFWXRcZ_ZT2LawVCWTIy3brGPi
-   6UklfCpIMfIjf7iGdXKHzg.
-   48V1_ALb6US04U3b.
-   5eym8TW_c8SuK0ltJ3rpYIzOeDQz7TALvtu6UG9oMo4vpzs9tX_EFShS8iB7j6ji
-   SdiwkIr3ajwQzaBtQD_A.
-   XFBoMYUZodetZdvTiFvSkQ
+   binding_message=W4SCT&
+   login_hint_token=eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IkVTMjU2In0.eyJ
+   zdWJfaWQiOnsic3ViamVjdF90eXBlIjoicGhvbmUiLCJwaG9uZSI6IisxMzMwMjg
+   xODAwNCJ9fQ.Kk8jcUbHjJAQkRSHyDuFQr3NMEOSJEZc85VfER74tX6J9CuUllr8
+   9WKUHUR7MA0-mWlptMRRhdgW1ZDt7g1uwQ&
+   client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3A
+   client-assertion-type%3Ajwt-bearer&
+   client_assertion=eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IkVTMjU2In0.eyJ
+   pc3MiOiJzNkJoZFJrcXQzIiwic3ViIjoiczZCaGRSa3F0MyIsImF1ZCI6Imh0dHB
+   zOi8vc2VydmVyLmV4YW1wbGUuY29tIiwianRpIjoiYmRjLVhzX3NmLTNZTW80RlN
+   6SUoyUSIsImlhdCI6MTUzNzgxOTQ4NiwiZXhwIjoxNTM3ODE5Nzc3fQ.Ybr8mg_3
+   E2OptOSsA8rnelYO_y1L-yFaF_j1iemM3ntB61_GN3APe5cl_-5a6cvGlP154XAK
+   7fL-GaZSdnd9kg
+
        ]]>
           </artwork>
         </figure>
         <section title="Signed Authentication Request" anchor="signed_auth_request">
         <t>
-          A signed authentication request can be made by encoding the authentication request parameters as
-          claims of a signed JWT, with each parameter name as the claim name and its value as a JSON string.
+          A signed authentication request is made by encoding all of the authentication request parameters as
+          claims of a signed JWT with each parameter name as the claim name and its value as a JSON string. 
+          An exception to this is <spanx style="verb">requested_expiry</spanx>, which may be sent as either a 
+          JSON string or a JSON number, the OP must accept either type. An extension or profile may define 
+          additional authentication request parameters, these may be defined to be any JSON type.
+        </t>
+        <t>
+          The JWT MUST contain all of the authentication request parameters.
           The JWT MUST be secured with an asymmetric signature and follow the guidance from
           <eref target="https://openid.net/specs/openid-connect-core-1_0.html#Signing">Section 10.1</eref> of
           <xref target="OpenID.Core"/> regarding asymmetric signatures.
-          The signed authentication request JWT is passed as an <spanx style='verb'>application/x-www-form-urlencoded</spanx>
-          HTTP request parameter with the name <spanx style='verb'>request</spanx>.
           The JWT MUST also contain the following <xref target="RFC7519"/> registered claims:
         </t>
         <t>
@@ -563,10 +641,23 @@
             <t hangText="iat">
               The time at which the signed authentication request was created.
             </t>
+            <t hangText="nbf">
+              The time before which the signed authentication request is unacceptable.
+            </t>
             <t hangText="jti">
               A unique identifier for the signed authentication request.
             </t>
           </list>
+        </t>
+        <t>
+          The signed authentication request JWT is passed as an <spanx style='verb'>application/x-www-form-urlencoded</spanx>
+          HTTP request parameter with the name <spanx style='verb'>request</spanx>. Authentication request parameters
+          MUST NOT be present outside of the JWT, in particular they MUST NOT appear as HTTP request parameters.
+          Additional HTTP request parameters as required by the given client authentication method, however, MUST be
+          included as <spanx style='verb'>application/x-www-form-urlencoded</spanx>
+          parameters (e.g.  Mutual TLS client authentication uses <spanx style="verb">client_id</spanx>
+          while JWT assertion based client authentication uses
+          <spanx style="verb">client_assertion</spanx> and <spanx style="verb">client_assertion_type</spanx>).
         </t>
         <figure>
           <preamble>For example, a signed authentication request using the same authentication request parameters and values
@@ -576,32 +667,29 @@
             <![CDATA[
    POST /bc-authorize HTTP/1.1
    Host: server.example.com
-   Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW
    Content-Type: application/x-www-form-urlencoded
 
-   request=eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IlJTMjU2In0.eyJpc3MiOiJz
-   NkJoZFJrcXQzIiwiYXVkIjoiaHR0cDovL3NlcnZlci5leGFtcGxlLmNvbSIsImV4
-   cCI6MTUzNzgyMDA4NiwiaWF0IjoxNTM3ODE5NDg2LCJqdGkiOiI0TFRDcUFDQzJF
-   U0M1QldDbk4zajU4RW5BIiwic2NvcGUiOiJvcGVuaWQiLCJjbGllbnRfbm90aWZp
-   Y2F0aW9uX3Rva2VuIjoiOGQ2N2RjNzgtN2ZhYS00ZDQxLWFhYmQtNjc3MDdiMzc0
-   MjU1IiwiYWNyX3ZhbHVlcyI6Im1vZC1tZiIsImxvZ2luX2hpbnRfdG9rZW4iOiJl
-   eUpoYkdjaU9pSlNVMEV0VDBGRlVDSXNJbVZ1WXlJNklrRXlOVFpIUTAwaWZRLk9L
-   T2F3RG8xM2dScDJvamFIVjdMRnBaY2dWN1Q2RFZaS1R5S09NVFlVbUtvVENWSlJn
-   Y2tDTDlraU1UMDNKR2VpcHNFZFkzbXhfZXRMYmJXU3JGcjA1a0x6Y1NyNHFLQXE3
-   WU43ZTlqd1FSYjIzbmZhNmM5ZC1TdG5JbUd5RkRiU3YwNHVWdXhJcDVabXMxZ054
-   S0tLMkRhMTRCOFM0cnpWUmx0ZFl3YW1fbERwNVhuWkFZcFFkYjc2RmRJS0xhVm1x
-   Z2Z3WDdYV1J4djIzMjJpLXZEeFJmcU56b190RVRLenBWTHpmaXdReWV5UEdMQklP
-   NTZZSjdlT2JkdjBqZTgxODYwcHBhbWF2bzM1VWdvUmRiWWFCY29oOVFjZnlsUXI2
-   Nm9jNnZGV1hSY1pfWlQyTGF3VkNXVEl5M2JyR1BpNlVrbGZDcElNZklqZjdpR2RY
-   S0h6Zy40OFYxX0FMYjZVUzA0VTNiLjVleW04VFdfYzhTdUswbHRKM3JwWUl6T2VE
-   UXo3VEFMdnR1NlVHOW9NbzR2cHpzOXRYX0VGU2hTOGlCN2o2amlTZGl3a0lyM2Fq
-   d1F6YUJ0UURfQS5YRkJvTVlVWm9kZXRaZHZUaUZ2U2tRIn0.DnK-GIVtB2SYhzO-
-   wjgF3l9u_UvQ-dHFZnWrW3tV2vR0OkiYeH_vdzt7G-I6BylGw2WN7nE_lJJkolT4
-   1625Oh8xOcrycPGmDMTQlz73HgrMx8FZkan9XKT1W8CrNDhPw_FpFxxarEOBfss8
-   DM8Vw9LkdutY3_a_U-PGqOmXphU_9Y4Kx6aBRqJm1bLbzy5mrzwU4WbusqnKtakT
-   waN31DX9mvTlztzQzdH1TmdugnCvJ5LZ5laXdq8ca4IxBl-rJAUar58F34dxMyHw
-   xcC4djEL1nvr2MuXUUEZ-N31HW-78S0JwoXnHKB1cQBSObSRLaNlbulAxCDd7E9g
-   SycxDA
+   request=eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IkVTMjU2In0.eyJpc3MiOiJz
+   NkJoZFJrcXQzIiwiYXVkIjoiaHR0cHM6Ly9zZXJ2ZXIuZXhhbXBsZS5jb20iLCJl
+   eHAiOjE1Mzc4MjAwODYsImlhdCI6MTUzNzgxOTQ4NiwibmJmIjoxNTM3ODE4ODg2
+   LCJqdGkiOiI0TFRDcUFDQzJFU0M1QldDbk4zajU4RW5BIiwic2NvcGUiOiJvcGVu
+   aWQgZW1haWwgZXhhbXBsZS1zY29wZSIsImNsaWVudF9ub3RpZmljYXRpb25fdG9r
+   ZW4iOiI4ZDY3ZGM3OC03ZmFhLTRkNDEtYWFiZC02NzcwN2IzNzQyNTUiLCJiaW5k
+   aW5nX21lc3NhZ2UiOiJXNFNDVCIsImxvZ2luX2hpbnRfdG9rZW4iOiJleUpyYVdR
+   aU9pSnNkR0ZqWlhOaWR5SXNJbUZzWnlJNklrVlRNalUySW4wLmV5SnpkV0pmYVdR
+   aU9uc2ljM1ZpYW1WamRGOTBlWEJsSWpvaWNHaHZibVVpTENKd2FHOXVaU0k2SWlz
+   eE16TXdNamd4T0RBd05DSjlmUS5LazhqY1ViSGpKQVFrUlNIeUR1RlFyM05NRU9T
+   SkVaYzg1VmZFUjc0dFg2SjlDdVVsbHI4OVdLVUhVUjdNQTAtbVdscHRNUlJoZGdX
+   MVpEdDdnMXV3USJ9.RB-iFvzpkQ_gUzg0eutoviViCKyLugjVYfVqdjDZ63U1MZR
+   Z-KcUNSsBjCVptc-QdljCSNCUyULIzT2R5Nmg4Q&
+   client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3A
+   client-assertion-type%3Ajwt-bearer&
+   client_assertion=eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IkVTMjU2In0.eyJ
+   pc3MiOiJzNkJoZFJrcXQzIiwic3ViIjoiczZCaGRSa3F0MyIsImF1ZCI6Imh0dHB
+   zOi8vc2VydmVyLmV4YW1wbGUuY29tIiwianRpIjoiY2NfMVhzc3NmLTJpOG8yZ1B
+   6SUprMSIsImlhdCI6MTUzNzgxOTQ4NiwiZXhwIjoxNTM3ODE5Nzc3fQ.PWb_VMzU
+   IbD_aaO5xYpygnAlhRIjzoc6kxg4NixDuD1DVpkKVSBbBweqgbDLV-awkDtuWnyF
+   yUpHqg83AUV5TA
        ]]>
           </artwork>
         </figure>
@@ -613,22 +701,18 @@
           <![CDATA[
     {
      "iss": "s6BhdRkqt3",
-     "aud": "http://server.example.com",
+     "aud": "https://server.example.com",
      "exp": 1537820086,
      "iat": 1537819486,
+     "nbf": 1537818886,
      "jti": "4LTCqACC2ESC5BWCnN3j58EnA",
-     "scope": "openid",
+     "scope": "openid email example-scope",
      "client_notification_token": "8d67dc78-7faa-4d41-aabd-67707b374255",
-     "acr_values": "mod-mf",
-     "login_hint_token": "eyJhbGciOiJSU0EtT0FFUCIsImVuYyI6IkEyNTZHQ
-       00ifQ.OKOawDo13gRp2ojaHV7LFpZcgV7T6DVZKTyKOMTYUmKoTCVJRgckCL
-       9kiMT03JGeipsEdY3mx_etLbbWSrFr05kLzcSr4qKAq7YN7e9jwQRb23nfa6
-       c9d-StnImGyFDbSv04uVuxIp5Zms1gNxKKK2Da14B8S4rzVRltdYwam_lDp5
-       XnZAYpQdb76FdIKLaVmqgfwX7XWRxv2322i-vDxRfqNzo_tETKzpVLzfiwQy
-       eyPGLBIO56YJ7eObdv0je81860ppamavo35UgoRdbYaBcoh9QcfylQr66oc6
-       vFWXRcZ_ZT2LawVCWTIy3brGPi6UklfCpIMfIjf7iGdXKHzg.48V1_ALb6US
-       04U3b.5eym8TW_c8SuK0ltJ3rpYIzOeDQz7TALvtu6UG9oMo4vpzs9tX_EFS
-       hS8iB7j6jiSdiwkIr3ajwQzaBtQD_A.XFBoMYUZodetZdvTiFvSkQ"
+     "binding_message": "W4SCT",
+     "login_hint_token": "eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IkVTMjU2I
+       n0.eyJzdWJfaWQiOnsic3ViamVjdF90eXBlIjoicGhvbmUiLCJwaG9uZSI6I
+       isxMzMwMjgxODAwNCJ9fQ.Kk8jcUbHjJAQkRSHyDuFQr3NMEOSJEZc85VfER
+       74tX6J9CuUllr89WKUHUR7MA0-mWlptMRRhdgW1ZDt7g1uwQ"
     }
        ]]>
         </artwork>
@@ -636,6 +720,43 @@
 
           <t>Note that encrypted JWT authentication requests are not supported.</t>
         </section>
+        <section title="User Code" anchor="user_code">
+          <t>
+            CIBA supports the optional use of "user codes" as a mechanism to prevent unsolicited authentication requests from appearing on a user's authentication device.
+          </t>
+          <t>
+            A "user code" is a secret known to the user, but which is not the user's password at the OP. When an OP supports this feature then Clients 
+            are required to ask the user for their "user code" in order to start a CIBA flow. This prevents malicious Clients or malicious end-users
+            from starting unsolicited CIBA flows for a particular user for whom they know the login_hint or equivalent. 
+          </t>
+          <t>
+            It is optional for the OP to implement User Code functionality. If the OP implements user code functionality then it may allow 1) clients without user code and 2) users without user code.
+          </t>
+          <t>
+            Typically clients that establish a security context with the user prior to sending a CIBA request should be allowed without the 
+            User Code mechanism (e.g. web applications that use CIBA for step-up authentication or call center applications where a caller ID 
+            is used to identify the user). In addition clients who don't use static user identifiers as login hints should be allowed without 
+            requiring the User Code mechanism. 
+          </t>
+          <t>
+            The OP declares support for user code with the provider metadata parameter <spanx style="verb">backchannel_user_code_parameter_supported</spanx>.
+          </t>
+          <t>
+            The Client registration parameter <spanx style="verb">backchannel_user_code_parameter</spanx> specifies if support for user code is required from the Client.
+          </t>
+          <t>
+            A client may detect users who require a user code from the authentication request error code. For example a client may first attempt an authentication request without a user code, and only prompt for a user code if it receives the error code <spanx style="verb">missing_user_code</spanx>.
+          </t>
+          <t>
+            The Client MUST NOT store the user code, but should rather request it from the user 
+            for each CIBA flow.
+          </t>
+          <t>
+            Registering a user code for a user is not in scope of this specification. Examples include 
+            a facility provided by the authentication device or another service provided 
+            by the OP. OPs should provide a method for the user to change the user code.
+          </t>          
+        </section>        
     </section>
 
       <section anchor="auth_request_validation" title="Authentication Request Validation">
@@ -646,8 +767,8 @@
           <list style="numbers">
             <t>
               Authenticate the Client per the authentication method registered or configured for its client_id.
-              It is RECOMMENDED that Clients do not send shared secrets in the Authentication Request but rather that
-              public key cryptography is used.
+              It is RECOMMENDED that Clients not send shared secrets in the Authentication Request but rather that
+              public key cryptography be used.
             </t>
             <t>
               If the authentication request is signed, validate the JWT sent with the <spanx style='verb'>request</spanx> parameter, which includes
@@ -689,19 +810,25 @@
         <t>
           <list style="hanging">
             <t hangText="auth_req_id">
-              REQUIRED. This is a unique identifier to identify the authentication request made by the Client.
+              REQUIRED. This is a unique identifier to identify the authentication request made by the Client. It MUST contain sufficient
+              entropy (a minimum of 128 bits while 160 bits is recommended) to make
+              brute force guessing or forgery of a valid <spanx style="verb">auth_req_id</spanx> computationally infeasible -
+              the means of achieving this are implementation specific,
+              with possible approaches including secure pseudorandom number generation or cryptographically secured self-contained tokens.
+              The OpenID Provider MUST restrict the characters used to 'A'-'Z', 'a'-'z', '0'-'9', '.', '-' and '_', to reduce the chance of the client incorrectly decoding or re-encoding the <spanx style="verb">auth_req_id</spanx>; this character set was chosen to allow the server to use unpadded base64url if it wishes. The identifier MUST be treated as opaque by the client.
              </t>
             <t hangText="expires_in">
-              REQUIRED. Expiration time of the "auth_req_id" in seconds since the authentication request was received. A Client calling the token endpoint with an expired <spanx style="verb">auth_req_id</spanx> will receive an error, see <xref target="token_error_response" format="title"/>.
+              REQUIRED. A JSON number with a positive integer value indicating the expiration time of the "auth_req_id" in seconds since the authentication request was received. A Client calling the token endpoint with an expired <spanx style="verb">auth_req_id</spanx> will receive an error, see <xref target="token_error_response" format="title"/>.
              </t>
             <t hangText="interval">
-              OPTIONAL. The minimum amount of time in seconds that the Client MUST wait between polling requests to the token endpoint. 
+              OPTIONAL. A JSON number with a positive integer value indicating the minimum amount of time in seconds that the Client MUST wait between polling requests to the token endpoint.
               This parameter will only be present if the Client is registered to use the Poll or Ping modes.
+              If no value is provided, clients MUST use 5 as the default value.
              </t>
           </list>
         </t>
         <figure> 
-          <preamble>The following is a non-normative example from an authentication response
+          <preamble>The following is a non-normative example of an authentication response:
           </preamble>
           <artwork>
             <![CDATA[
@@ -711,7 +838,7 @@
 
     {
       "auth_req_id": "1c266114-a1be-4252-8ad1-04986c5b9ac1",
-      "expires_in": 3600,
+      "expires_in": 120,
       "interval": 2
     }
             ]]>
@@ -724,7 +851,7 @@
           If the Client receives an HTTP 200 OK, it MUST validate that all the required parameters are received. 
         </t>
         <t>
-          The Client MUST keep the <spanx style="verb">auth_req_id</spanx> in order to validate the callbacks received in Ping and Push modes or to use when polling the token endpoint in Poll mode.
+          The Client MUST keep the <spanx style="verb">auth_req_id</spanx> in order to validate the callbacks received in Ping and Push modes or to use when making a token request in Poll and Ping modes.
         </t>
         <t>
           The Client should store the expiration time in order to clean up authentication requests for which
@@ -736,33 +863,24 @@
 
     <section anchor="auth_server_obtains_consent" title="OpenID Provider Obtains End-User Consent/Authorization">
       <t>
-        After the OP has validated the Authentication Request, the OP identifies the user's Authentication Device (AD).
-        The OP chooses a channel to best contact the AD and fulfill the Client's requirements regarding acr_values.
+        After the OP has validated the Authentication Request, the OP identifies the user and chooses a channel to 
+        best authenticate the user and authorize the request, in line with the Client's requests regarding
+        acr_values. Typically this involves the OP initiating an interactive session on the user's authentication device. 
       </t>
       <t>
-        Once the end-user is authenticated, the OpenID Provider MUST obtain an authorization decision before
-        releasing information to the Client. As in OAuth 2.0 and as in OpenID Connect the OP informs the user
-        about the current Authentication Request e.g.: Which Client is requesting which information and which
-        access.
+        Once the end-user is authenticated, the OpenID Provider MUST obtain an authorization decision as described 
+        in Section 3.1.2.4 of <xref target="OpenID.Core"/>.
       </t>
       <t>
-        When using the Client Initiated Backchannel Authentication flow,
-        there is not any interactive dialogue between the OpenID Provider and the end-user through the user's consumption device. 
-        There might be an agent of the Client involved who transfers the binding_message to the user.
-      </t>
-      <t>
-        The consent establishing only can take place via the authentication device or by establishing consent 
-        via conditions for processing the request or other means (for example, via previous administrative consent). 
-        Sections 2 and 5.3 of <xref target="OpenID.Core"/> describe information release mechanisms.
-      </t>
-      <t>
-        NOTE: the current version of the Client Initiated Backchannel Authentication Flow spec. does not specify any mechanism to use the authentication device to obtain the end-user consent.
+        When using the Client Initiated Backchannel Authentication flow, there is no interactive dialogue between 
+        the OpenID Provider and the end-user through the user's consumption device. There might be an agent of the 
+        Client involved who transfers the binding_message to the user.
       </t>
     </section>
 
-      <section anchor="client_notification_endpoint" title="Client Notification Endpoint">
+      <section anchor="backchannel_client_notification_endpoint" title="Client Notification Endpoint">
           <t>
-            The Client Notification Endpoint is set by the Client during <xref target="registration" format="title"/>. It is the endpoint the OP will call after a succesful or failed end-user authentication. 
+            The Client Notification Endpoint is set by the Client during <xref target="registration" format="title"/>. It is the endpoint the OP will call after a successful or failed end-user authentication.
           </t>
 
           <t>
@@ -775,7 +893,7 @@
           </t>
 
           <t>
-            When the Client is configured in Push mode, the endpoint receives the Authentication Result (an ID Token, an Access Token and, optionally, a Refresh Token or in the event that the user did not grant authorisation, an error).
+            When the Client is configured in Push mode, the endpoint receives the Authentication Result (an ID Token, an Access Token and, optionally, a Refresh Token or in the event that the user did not grant authorization, an error).
           </t>
             
           <t>
@@ -793,7 +911,7 @@
         A Client can only register a single token delivery method and the OP MUST only deliver the Authentication Result to the Client through the registered mode.
       </t>
 
-      <section anchor="token_request" title="Token Request Using Backchannel Request Grant Type">
+      <section anchor="token_request" title="Token Request Using CIBA Grant Type">
         <t>
           If the Client is registered to use Poll or Ping modes, the Client will retrieve the Authentication Result from the token endpoint.
         </t>
@@ -804,20 +922,65 @@
           If the Client is registered to use the Poll mode, then the Client polls the token endpoint at reasonable interval, which MUST NOT be more frequent than the minimum interval provided by the OpenID Provider via the "interval" parameter (if provided).
         </t>
         <t>
+         For polling requests the OP may implement long polling, where the OP responds to the token request only 
+         when the authentication result has become available or a timeout has occurred. A timeout of 30 seconds 
+         is recommended for long polling requests, as specified in <eref target="https://tools.ietf.org/html/rfc6202#section-5.5">Section 
+         5.5 of RFC6202</eref>, Best Practices for Long Polling. 
+        </t>
+      
+         <t>
+          Clients should be prepared to wait at least 30 seconds for a response when using polling mode. The OP should not take
+          longer than 30 seconds to respond to a request, even when using long polling.
+        </t>
+        <t>
+         The polling interval is measured from the instant when a polling request is sent. To implement 
+         long polling the OP may respond slower than interval. A Client MUST NOT send two overlapping 
+         requests with same <spanx style="verb">auth_req_id</spanx>. Rather the client must always wait 
+         until receiving the response to the previous request before sending out the next request. 
+         If the interval has passed when the response is received, then the client may immediately send out the 
+         next request.
+        </t>
+
+        <t>
+          An OP in a meltdown type situation may return an HTTP 503 with a Retry-After response header as described in
+          Section 7.1.3 of <xref target="RFC7231">HTTP/1.1</xref>. Clients should respect such headers and only retry 
+          the token request after the time indicated in the header.
+        </t>
+        
+        <t>
+        Here are some illustations of how a Client should behave based on different OP responses, assuming a default interval of 5s:
+        <list style="hanging">
+            <t hangText="Long Polling">
+              The Client makes a token request and the OP returns an <spanx style="verb">authorization_pending</spanx> 
+              error after 30s. In this case the Client can immediately make the next token request.
+            </t>
+            <t hangText="Standard Polling">
+              The Client makes a token request and the OP returns an <spanx style="verb">authorization_pending</spanx> 
+              error after 2s. In this case the Client must wait 3s before making the next request.
+            </t>
+            <t hangText="OP responds slower than 30s">
+              The Client makes a token request and the OP doesn't return any response within 30s. In this case 
+              the Client may cancel the request and make a new request.
+            </t>
+            
+          </list>      
+        </t>
+      
+        <t>
           If the Client is registered to use the Ping mode, then when the Client receives a notification to its
           Client Notification Endpoint containing an auth_req_id that is verified against a client_notification_token, it must call the token endpoint to retrieve the authentication result. 
         </t>
         <t>
-          NOTE: A Client configured in Ping mode may also poll the token endpoint. The OpenID Provider must treat such a Client as if it was registered to use the Poll mode.
+          NOTE: A Client configured in Ping mode may also poll the token endpoint. The OpenID Provider must treat such a Client as if it had been registered to use the Poll mode.
         </t>
         <t>
-          The Client makes a "POST" request to the token endpoint by sending the following parameters using the "application/x-www-form-urlencoded" format with a character encoding of UTF-8 
+          The Client makes an "HTTP POST" request to the token endpoint by sending the following parameters using the "application/x-www-form-urlencoded" format with a character encoding of UTF-8
           in the HTTP request entity-body:
         </t>
         <t>
           <list style="hanging">
             <t hangText="grant_type">
-              REQUIRED.  Value MUST be set to <vspace/><spanx style="verb">urn:openid:params:modrna:grant-type:backchannel_request</spanx>
+              REQUIRED. Value MUST be <spanx style="verb">urn:openid:params:grant-type:ciba</spanx>
              </t>
             <t hangText="auth_req_id">
               REQUIRED. It is the unique identifier to identify the authentication request (transaction) made by the Client.
@@ -834,11 +997,17 @@
     POST /token HTTP/1.1
     Host: server.example.com
     Content-Type: application/x-www-form-urlencoded
-    Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW
 
-    grant_type=urn%3Aopenid%3Aparams%3Amodrna%3Agrant-type%3Abackchannel_request
-      &auth_req_id=1c266114-a1be-4252-8ad1-04986c5b9ac1
-
+    grant_type=urn%3Aopenid%3Aparams%3Agrant-type%3Aciba&
+    auth_req_id=1c266114-a1be-4252-8ad1-04986c5b9ac1&
+    client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3A
+    client-assertion-type%3Ajwt-bearer&
+    client_assertion=eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IkVTMjU2In0.ey
+    Jpc3MiOiJzNkJoZFJrcXQzIiwic3ViIjoiczZCaGRSa3F0MyIsImF1ZCI6Imh0d
+    HBzOi8vc2VydmVyLmV4YW1wbGUuY29tL3Rva2VuIiwianRpIjoiLV9wMTZqNkhj
+    aVhvMzE3aHZaMzEyYyIsImlhdCI6MTUzNzgxOTQ5MSwiZXhwIjoxNTM3ODE5Nzg
+    yfQ.BjaEoqZb-81gE5zz4UYwNpC3QVSeX5XhH176vg35zjkbq3Zmv_UpHB2ZugR
+    Va344WchTQVpaSSShLbvha4yziA
     ]]>
           </artwork>
         </figure>
@@ -846,8 +1015,8 @@
 
       <section anchor="token_response" title="Successful Token Response">
         <t>
-          After receiving and validating a valid and authorized Token Request from the Client and when the end-user associated with the supplied <spanx style="verb">auth_req_id</spanx> has been authenticated and has authorized the request, the OpenID Provider returns a successful response that includes an ID Token, an Access Token and optionally a Refresh Token as specified in Section 3.1.3.3 of <xref target="OpenID.Core"/>.
-
+          After receiving and validating a valid and authorized Token Request from the Client and when the end-user associated with the supplied <spanx style="verb">auth_req_id</spanx> has been authenticated and has authorized the request, the OpenID Provider returns a successful response as specified in Section 3.1.3.3 of <xref target="OpenID.Core"/>.
+          Once redeemed for a successful token response, the <spanx style="verb">auth_req_id</spanx> value that was used is no longer valid.
           If the end-user associated with the supplied <spanx style="verb">auth_req_id</spanx> has not been authenticated or has not authorized the request, an error response must be sent as defined in <xref target="token_error_response" format="title"/>.
         </t>      
         <figure>
@@ -864,16 +1033,17 @@
      "access_token": "G5kXH2wHvUra0sHlDy1iTkDJgsgUO1bN",
      "token_type": "Bearer",
      "refresh_token": "4bwc0ESC_IAhflf-ACC_vjD_ltc11ne-8gFPfA2Kx16",
-     "expires_in": 3600,
-     "id_token": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjE2NzcyNiJ9.eyJpc3MiOiJ
-       odHRwOi8vc2VydmVyLmV4YW1wbGUuY29tIiwic3ViIjoiMjQ4Mjg5NzYxMDAxIi
-       wiYXVkIjoiczZCaGRSa3F0MyIsImV4cCI6MTUzNzgxOTgwMywiaWF0IjoxNTM3O
-       DE5NTAzfQ.F2eCLLkKuhI0mHHucgaXv1kvw8Ex2jJJAnACcxKcrXXw5C-pa2yLs
-       VGjy82sW5nfmxOtzyjn4qxkLQb5SvCF2vIWAVAJNxDBMDRtG5gzUxFr44_6Z2Aj
-       4MnS3chi7UaGJ4RVWdknxoWqjNVrhwa-pVehXDnsGPr88lf9O3mVlK3VjdEjTo2
-       jEbo_fq37A1zitXvdBdLZmUSkBkrj7Gd52j5lkJco_BqeXypctk5oAUVZiJEza8
-       V8loLm5zE2aEedSKE9PmoiF_hqXoLEtzYAZ-moFsMWyENNWURr3uI5P2TOmXQJw
-       3RQa9HBAQtX4dhSXcY4z603jg42AZn2jfv5Hg"
+     "expires_in": 120,
+     "id_token": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjE2NzcyNiJ9.eyJpc3MiOiJo
+       dHRwczovL3NlcnZlci5leGFtcGxlLmNvbSIsInN1YiI6IjI0ODI4OTc2MTAwMSIs
+       ImF1ZCI6InM2QmhkUmtxdDMiLCJlbWFpbCI6ImphbmVkb2VAZXhhbXBsZS5jb20i
+       LCJleHAiOjE1Mzc4MTk4MDMsImlhdCI6MTUzNzgxOTUwM30.aVq83mdy72ddIFVJ
+       LjlNBX-5JHbjmwK-Sn9Mir-blesfYMceIOw6u4GOrO_ZroDnnbJXNKWAg_dxVynv
+       MHnk3uJc46feaRIL4zfHf6Anbf5_TbgMaVO8iczD16A5gNjSD7yenT5fslrrW-NU
+       _vtmi0s1puoM4EmSaPXCR19vRJyWuStJiRHK5yc3BtBlQ2xwxH1iNP49rGAQe_LH
+       fW1G74NY5DaPv-V23JXDNEIUTY-jT-NbbtNHAxnhNPyn8kcO2WOoeIwANO9BfLF1
+       EFWtjGPPMj6kDVrikec47yK86HArGvsIIwk1uExynJIv_tgZGE0eZI7MtVb2UlCw
+       DQrVlg"
     }
             ]]>
           </artwork>
@@ -884,14 +1054,15 @@
         <section anchor="ping_callback" title="Ping Callback">
           <t>
             If the Client is registered in Ping mode, the OpenID Provider will send an HTTP POST Request
-            to the <xref target="client_notification_endpoint" format="title"/> either when the end-user is well authenticated and has authorized the request or if the end-user has denied the request.
+            to the <xref target="backchannel_client_notification_endpoint" format="title"/> after a successful or
+            failed end-user authentication.
           </t>
           <t>
             In this mode the OP sends the <spanx style="verb">client_notification_token</spanx> as a bearer token in the Authorization header field and sends only the auth_req_id in the body of the request. The request uses the application/json media type.
           </t>
           <figure>
             <preamble>The following is a non-normative example of a Ping callback sent as an HTTP POST
-              request to the Client's client_notification_endpoint (with line wraps within values for display purposes only).
+              request to the Client's Notification Endpoint (with line wraps within values for display purposes only).
             </preamble>
             <artwork>
               <![CDATA[
@@ -907,11 +1078,11 @@
             </artwork>
           </figure>
           <t>
-            The Client MUST verify the <spanx style="verb">client_notification_token</spanx> used to authenticate the request is valid and is associated with the <spanx style="verb">auth_req_id</spanx> received in the Ping callback. If the bearer token is not valid the Client SHOULD return an HTTP 401 Unauthorized response.
+            The Client MUST verify the <spanx style="verb">client_notification_token</spanx> used to authenticate the request is valid and is associated with the <spanx style="verb">auth_req_id</spanx> received in the Ping callback. If the bearer token is not valid, the Client SHOULD return an HTTP 401 Unauthorized response.
           </t>
           <t>
             For valid requests, the Client Notification Endpoint SHOULD respond with an HTTP 204 No Content.
-            The OP SHOULD also accept responses with HTTP 200 OK, any body in the response SHOULD be ignored.
+            The OP SHOULD also accept responses with HTTP 200 OK and any body in the response SHOULD be ignored.
           </t>
           <t>
               The Client MUST NOT return an HTTP 3xx code. The OP MUST NOT follow redirects.
@@ -922,7 +1093,7 @@
           </t>
 
           <t>
-            For valid requests, the Client MUST use the received <spanx style="verb">auth_req_id</spanx> to make a Token Request using the Backchannel Request Grant Type to the Token Endpoint as described in <xref target="token_request" format="title"/>.
+            For valid requests, the Client can now use the received <spanx style="verb">auth_req_id</spanx> to make a Token Request using the CIBA Grant Type to the Token Endpoint as described in <xref target="token_request" format="title"/>.
 
           </t>
        
@@ -930,12 +1101,12 @@
 
 
       <section anchor="push_callback" title="Push Callback">
-        <section anchor="issuing_successful_token" title="Successful Token Delivery">
+        <section anchor="successful_token_push" title="Successful Token Delivery">
           <t>
-            If the Client is registered in Push mode and the user is well authenticated and has authorized the request, the OpenID Provider delivers a payload that includes an ID Token, an Access Token and, optionally, a Refresh Token to the <xref target="client_notification_endpoint" format="title"/>.
+            If the Client is registered in Push mode and the user is well authenticated and has authorized the request, the OpenID Provider delivers a payload that includes an ID Token, an Access Token and, optionally, a Refresh Token to the <xref target="backchannel_client_notification_endpoint" format="title"/>.
           </t>
           <t>
-            Error conditions associated with the authentication request are delivered to the Client by sending a <xref target="push_error_payload" format="title"/>  to the <xref target="client_notification_endpoint" format="title"/>.
+            Error conditions associated with the authentication request are delivered to the Client by sending a <xref target="push_error_payload" format="title"/>  to the <xref target="backchannel_client_notification_endpoint" format="title"/>.
           </t>
           <t>
             The Push Callback uses the parameters defined for a successful token response in Section 4.1.4 of <xref target="RFC6749">OAuth 2.0</xref> and Section 3.1.3.3 of <xref target="OpenID.Core"/>. In addition a new parameter "auth_req_id" is included in the payload. This is the authentication request identifier as defined in <xref target="successful_authentication_request_acknowdlegment">Successful Authentication Response</xref>.
@@ -946,7 +1117,7 @@
            <t>
               In order to bind together the ID Token, the Access Token and the auth_req_id, the OP MUST include the hash value of the Access Token and the auth_req_id within the ID Token using the <spanx style="verb">at_hash</spanx> and <spanx style="verb">urn:openid:params:jwt:claim:auth_req_id</spanx> claims respectively.
               In case a Refresh Token is sent to the Client, the hash value of it MUST also be added to the ID token using the <spanx style="verb">urn:openid:params:jwt:claim:rt_hash</spanx> claim. Section 3.1.3.6 of <xref target="OpenID.Core"/> shows how to calculate the hash value of the access_token for <spanx style="verb">at_hash</spanx>,
-              the same method can also be applied to calculate the Refresh Token hash value.
+              the same method can also be applied to calculate the Refresh Token hash value. Note that these claims are only required in Push mode. 
         </t>
           <figure>
             <preamble>The following is a non-normative example of a Push Callback sent as an HTTP POST
@@ -965,19 +1136,21 @@
      "access_token": "G5kXH2wHvUra0sHlDy1iTkDJgsgUO1bN",
      "token_type": "Bearer",
      "refresh_token": "4bwc0ESC_IAhflf-ACC_vjD_ltc11ne-8gFPfA2Kx16",
-     "expires_in": 3600,
+     "expires_in": 120,
      "id_token": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjE2NzcyNiJ9.eyJpc3MiOiJ
-       odHRwOi8vc2VydmVyLmV4YW1wbGUuY29tIiwic3ViIjoiMjQ4Mjg5NzYxMDAxIi
-       wiYXVkIjoiczZCaGRSa3F0MyIsImV4cCI6MTUzNzgxOTgwMywiaWF0IjoxNTM3O
-       DE5NTAzLCJ1cm46b3BlbmlkOnBhcmFtczpqd3Q6Y2xhaW06cnRfaGFzaCI6InNI
-       YWhDdVNwWENSZzVta0REdnZyNHciLCJ1cm46b3BlbmlkOnBhcmFtczpqd3Q6Y2x
-       haW06YXV0aF9yZXFfaWQiOiIxYzI2NjExNC1hMWJlLTQyNTItOGFkMS0wNDk4Nm
-       M1YjlhYzEifQ.GaHY-V4LSPADMLdpa5-P3Ffkz6B2fW6zQ7GQ3-Fob6pfk-YIlF
-       MuZps-k5MgFNCbF1bWMqr9P_7fZDy_AQgNI0SVfbWqWzqIBwAVrj784O9sfZucw
-       26kGDiXdMK-BKt-yVKwZEqwj2FlERN6rBchJtCmAvLKzbo2m9P9PhKo4ESW7pCg
-       YbXZPQeBP0pS1y35gmEkztTqmkS4HLD9Adm-tj2DJyCHH6cOGpg0HpMThQOn7gZ
-       zX15Yps8egmW_VYNui36HEQ-ehIV4wz5p3D7zzV2zP6vpFsa1YJXKtg4KYGc-_Z
-       akdNs2INDAZ2a7s3hlQQhwEslM-YesE4Wy72uchg"
+       odHRwczovL3NlcnZlci5leGFtcGxlLmNvbSIsInN1YiI6IjI0ODI4OTc2MTAwMS
+       IsImF1ZCI6InM2QmhkUmtxdDMiLCJlbWFpbCI6ImphbmVkb2VAZXhhbXBsZS5jb
+       20iLCJleHAiOjE1Mzc4MTk4MDMsImlhdCI6MTUzNzgxOTUwMywiYXRfaGFzaCI6
+       Ild0MGtWRlhNYWNxdm5IZXlVMDAwMXciLCJ1cm46b3BlbmlkOnBhcmFtczpqd3Q
+       6Y2xhaW06cnRfaGFzaCI6InNIYWhDdVNwWENSZzVta0REdnZyNHciLCJ1cm46b3
+       BlbmlkOnBhcmFtczpqd3Q6Y2xhaW06YXV0aF9yZXFfaWQiOiIxYzI2NjExNC1hM
+       WJlLTQyNTItOGFkMS0wNDk4NmM1YjlhYzEifQ.SGB5_a8E7GjwtoYrkFyqOhLK6
+       L8-Wh1nLeREwWj30gNYOZW_ZB2mOeQ5yiXqeKJeNpDPssGUrNo-3N-CqNrbmVCb
+       XYTwmNB7IvwE6ZPRcfxFV22oou-NS4-3rEa2ghG44Fi9D9fVURwxrRqgyezeD3H
+       HVIFUnCxHUou3OOpj6aOgDqKI4Xl2xJ0-kKAxNR8LljUp64OHgoS-UO3qyfOwIk
+       IAR7o4OTK_3Oy78rJNT0Y0RebAWyA81UDCSf_gWVBp-EUTI5CdZ1_odYhwB9OWD
+       W1A22Sf6rmjhMHGbQW4A9Z822yiZZveuT_AFZ2hi7yNp8iFPZ8fgPQJ5pPpjA7u
+       dg"
     }
               ]]>
             </artwork>
@@ -1013,11 +1186,13 @@
             <artwork>
               <![CDATA[
     {
-      "iss": "http://server.example.com",
+      "iss": "https://server.example.com",
       "sub": "248289761001",
       "aud": "s6BhdRkqt3",
+      "email": "janedoe@example.com",
       "exp": 1537819803,
       "iat": 1537819503,
+      "at_hash": "Wt0kVFXMacqvnHeyU0001w",
       "urn:openid:params:jwt:claim:rt_hash": "sHahCuSpXCRg5mkDDvvr4w",
       "urn:openid:params:jwt:claim:auth_req_id":
         "1c266114-a1be-4252-8ad1-04986c5b9ac1"
@@ -1036,8 +1211,8 @@
 
       <section anchor="token_error_response" title="Token Error Response">
         <t>
-            If the Token Request is invalid or unauthorized, the OpenID Provider constructs the error response according to Section 3.1.3.4 Token Error Response of <xref target="OpenID.Core"/>.
-          In addition to the error codes defined in Section 5.2 of <xref target="RFC6749"/>, the following error codes defined in the <xref target="I-D.ietf-oauth-device-flow">OAuth Device Flow</xref> are also applicable:
+            If the Token Request is invalid or unauthorized, the OpenID Provider constructs an error response according to Section 3.1.3.4 Token Error Response of <xref target="OpenID.Core"/>.
+          In addition to the error codes defined in Section 5.2 of <xref target="RFC6749"/>, the following error codes defined in the <xref target="RFC8628">OAuth Device Flow</xref> are also applicable:
           </t>
            <t>
             <list style="hanging">
@@ -1045,13 +1220,13 @@
                 The authorization request is still pending as the end-user hasn't yet been authenticated. 
               </t>
               <t hangText="slow_down">
-                A variant of "authorization_pending", the authorization request is still pending and polling should continue, but the interval MUST be increased by 5 seconds for this and all subsequent requests.
+                A variant of "authorization_pending", the authorization request is still pending and polling should continue, but the interval MUST be increased by at least 5 seconds for this and all subsequent requests.
               </t>
               <t hangText="expired_token">
                 The auth_req_id has expired. The Client will need to make a new Authentication Request.
               </t>
               <t hangText="access_denied">
-                The end user denied the authorization request.
+                The end-user denied the authorization request.
               </t>
              </list>
         </t>       
@@ -1059,9 +1234,16 @@
        <t>
            If the auth_req_id is invalid or was issued to another Client, an <spanx style="verb">invalid_grant</spanx> error MUST be returned as described in Section 5.2 of <xref target="RFC6749"/>.
         </t>
-
         <t>
-           If the Client is registered to use the Push Mode then it MUST NOT call the Token Endpoint with the Backchannel Request Grant Type and the following error is returned.
+          If a Client continually polls quicker than the <spanx style="verb">interval</spanx>, the OP may return an 
+          <spanx style="verb">invalid_request</spanx> error.           
+        </t>
+        <t>
+          If a Client receive an <spanx style="verb">invalid_request</spanx> error it must not make any further requests for 
+          the same <spanx style="verb">auth_req_id</spanx>.
+        </t>
+        <t>
+           If the Client is registered to use the Push Mode then it MUST NOT call the Token Endpoint with the CIBA Grant Type and the following error is returned.
         </t>
         <t hangText="HTTP 403 Forbidden">
           <list style="hanging">        
@@ -1069,7 +1251,13 @@
               The Client is not authorized as it is configured in Push Mode
             </t>
           </list>
-        </t>       
+        </t>      
+
+        <t>
+          Note, when a Client receives a 4xx response code with a JSON payload then it should inspect the 
+          payload in order to determine the error rather than relying on the HTTP status code alone. 
+        </t>
+
       </section>
 
       <section anchor="push_error_payload" title="Push Error Payload">
@@ -1092,11 +1280,17 @@
           Error codes applicable to the push error payload:
            <list style="hanging">
               <t hangText="access_denied">
-                The end user denied the authorization request.
+                The end-user denied the authorization request.
               </t>
               <t hangText="expired_token">
                 The auth_req_id has expired. The Client will need to make a new Authentication Request. OpenID Providers are not required to send this error, but Clients SHOULD support receiving this error.
               </t>
+             <t hangText="transaction_failed">
+                The OpenID Provider encountered an unexpected condition that prevented it from successfully completing the transaction.
+                This general case error code can be used to inform the Client that the CIBA transaction was unsuccessful for
+                reasons other than those explicitly defined by
+               <spanx style="verb">access_denied</spanx> and <spanx style="verb">expired_token</spanx>.
+             </t>
             </list>
         </t>
 
@@ -1150,6 +1344,15 @@
                     <t hangText="unauthorized_client">
                       The Client is not authorized to use this authentication flow.
                     </t>
+                    <t hangText="missing_user_code">
+                      User code is required but was missing from the request.
+                    </t>
+                    <t hangText="invalid_user_code">
+                      User code was invalid.
+                    </t>
+                    <t hangText="invalid_binding_message">
+                      The binding message is invalid or unacceptable for use in the context of the given request.
+                    </t>
                 </list>
             </t>
             <t hangText="HTTP 401 Unauthorized">
@@ -1162,7 +1365,7 @@
             <t hangText="HTTP 403 Forbidden">
                 <list style="hanging">        
                     <t hangText="access_denied">
-                      The resource owner or OpenID Provider denied the request. Note that as the authentication error response is received prior to any user interaction, such an error would only be received if a resource owner or OpenID Provider had made a decision to deny a certain type of request or requests from a certain type of client. The mechanism for such a decision to be made in outside the scope of this specification.
+                      The resource owner or OpenID Provider denied the request. Note that as the authentication error response is received prior to any user interaction, such an error would only be received if a resource owner or OpenID Provider had made a decision to deny a certain type of request or requests from a certain type of client. The mechanism for such a decision to be made is outside the scope of this specification.
                     </t>
                 </list>
             </t>
@@ -1188,30 +1391,15 @@
  
       </section>
 
-    <section title='Pairwise Identifiers'>
-        <t>
-        If the OpenID Provider uses Pairwise Identifiers then a <spanx style="verb">sector_identifier_uri</spanx> MUST be specified for all Clients using CIBA.
-        The Client metadata key <spanx style="verb">sector_identifier_uri</spanx> is specified in section 2 of <xref target="OpenID.Registration"/>.
-        </t>
-        <t><xref target="OpenID.Core"/> discusses Pairwise Identifier Algorithms in section 8.1.
-        </t>
-        <t>
-            How Sector Identifier Validation is done at registration time is out-of-scope of this specification.
-            Pre-arranged configurations between SP and OpenID Provider are always possible.
-            For Dynamic Registration please see <xref target="OpenID.Registration"/>.
-            In OpenID Dynamic Registration there is currently no way to automatically validate whether a CIBA client using Polling Mode is allowed to join the group of clients sharing a sector_identifier_uri.
-        </t>
-    </section>
-
     <section anchor="security_considerations" title="Security Considerations">
       <t>
-        The login hint token SHOULD be digitally signed by the issuer.
+        The login_hint_token SHOULD be digitally signed by the issuer.
         This ensures authenticity of the data and reduces the threat of an injection attack.
         The signature allows the OP to authenticate and authorize the sender of the hint and 
-        prevent collecting of phone numbers by rogue Clients.
+        prevent collecting of user identifiers by rogue Clients.
       </t>
       <t>
-      The OP SHOULD ensure that the "client_notification_endpoint" configured at registration time
+      The OP SHOULD ensure that the "backchannel_client_notification_endpoint" configured at registration time
       is in the administrative authority of the Client.
       Otherwise, the OP would post authentication results to the wrong Client.
       How this check is done is outside the scope of this specification.
@@ -1237,6 +1425,32 @@
         the Backchannel Authentication Endpoint was issued the pairwise subject identifier (or shares 
         a Sector Identifier with the Client who was issued the pairwise subject identifier).   
       </t>
+      <t>
+        This specification defines a method of token delivery, "Push Callback", which differs from standard OAuth 2.0 
+        flows. Most OAuth 2.0 and OpenID Connect profiles require the Client to authenticate at the token endpoint 
+        in order to retrieve access tokens, ID Tokens and refresh tokens. However with the CIBA Push mode, tokens are 
+        delivered directly to the Client at its Client Notification Endpoint. Implementers should ensure that appropriate
+        security controls are in place for this endpoint and its registration with the OP. CIBA requires that a hash of 
+        the access token, a hash of the refresh token and the auth_req_id itself are included in the ID Token when the Push 
+        mode is used. This allows the Client to verify that the values in the Push Callback have not been tampered with.                
+      </t>
+      <t>
+        OAuth 2.0 extensions that facilitate so called proof-of-possession (PoP) or sender-constrained tokens,
+        such as <xref target="RFC8705"/> or <xref target="I-D.ietf-oauth-dpop"/>,
+        work by way of the client presenting and proving possession of a
+        key when making a request to the token endpoint and the authorization server issuing tokens bound to that key.
+        CIBA's push mode cannot be used to acquire such PoP tokens in a standard and interoperable manner
+        because the normal method of issuing tokens via the token endpoint is bypassed. Implementations and deployments
+        that might require PoP tokens, such as those conforming to the recommendations in
+        <xref target="I-D.ietf-oauth-security-topics"/>, are therefore discouraged from using the push mode.
+
+      </t>
+      <t>
+        In some scenarios it may be appropriate for the RP to pass metadata to the OP about the context of the 
+        session it has with the user. For example the RP could send the geolocation of the consumption device and the
+        OP could verify that against the geolocation of the authentication device. This specification does not require 
+        such metadata to be sent, nor does it define the method by which such metadata would be conveyed. 
+      </t>
 
     
 
@@ -1244,18 +1458,41 @@
 
     <section anchor="privacy_considerations" title="Privacy Considerations">
       <t>
-        Using MODRNA Client Initiated Backchannel Authentication it is possible for the Client
-        to authenticate a user without knowing e.g. the MSISDN of the user.
-        Users might be reluctant to provide their MSISDN to Clients because they fear
-        misuse through automated calls or their number being leaked.
-        The login hint token is encrypted in order to protect the user's MSISDN from 
-        being revealed to the Client unintentionally.
+        This flow requires the Client to obtain an identifier for the end-user.  When this identifier is 
+        a static global identifier, such as a phone number or email address, there are clear 
+        privacy implications. However this flow does not require the use of such identifiers and in 
+        deployments with higher privacy requirements, alternative identifiers could be used, such as:
+      </t>
+      <t>
+        <list style="hanging">
+          <t hangText="ID Token containing a pairwise identifier">
+            CIBA supports the use of ID Tokens as an <spanx style="verb">id_token_hint</spanx> in 
+            the authentication request. If the OP has previously issued an ID Token to the Client 
+            that contains a pairwise identifier and no personally identifiable information, then a 
+            CIBA flow can be initialized without the RP asking the user for a static identifier.
+            This ID Token may have been obtained by the Client via a standard front-channel 
+            redirect flow. 
+          </t>
+          <t hangText="Single-use user identifier, transferred from the AD to the CD">
+            The OP could generate a single-use identifier which could be transferred from the 
+            Authentication Device to the Consumption Device at the start of the flow. For example,
+            the user could authenticate on the AD and request an identifier for a CIBA flow. This could 
+            be displayed as a QR code, the user could scan this QR code at the CD. The RP would then 
+            decode the identifier and embed it in a <spanx style="verb">login_hint_token</spanx> which
+            it would use to initiate a CIBA flow. The OP would then gain consent from the end-user for 
+            the access requested by the RP. 
+          </t>                   
+          <t hangText="Discovery Service">
+            For some ecosystems the RP may be able to send the user to a discovery service and receive
+            back an encrypted <spanx style="verb">login_hint_token</spanx> which it can use in the 
+            authentication request. The OP would decrypt the token, identify the user and continue the 
+            CIBA flow.
+          </t>
+
+
+        </list>
       </t>
 
-      <t>
-        The section <xref target="SimAppletExample" format="title"/> shows an example to illustrate
-        the usage of CIBA specification to authenticate a user with a SIM Applet Authenticator.
-      </t>
     </section>
 
 
@@ -1297,6 +1534,16 @@
           </list>
           <?rfc subcompact="no"?>
         </t>
+        <t>
+          <?rfc subcompact="yes"?>
+          <list style='symbols'>
+            <t>Metadata Name: <spanx style="verb">backchannel_user_code_parameter_supported</spanx></t>
+            <t>Metadata Description: Indicates whether the OP supports use of the CIBA <spanx style="verb">user_code</spanx> parameter.</t>
+            <t>Change Controller: OpenID Foundation MODRNA Working Group - openid-specs-mobile-profile@lists.openid.net</t>
+            <t>Specification Document(s): <xref target="registration"/> of this document</t>
+          </list>
+          <?rfc subcompact="no"?>
+        </t>
       </section>
 
       <section anchor="DynRegReg" title="OAuth Dynamic Client Registration Metadata Registration">
@@ -1318,7 +1565,7 @@
         <t>
           <?rfc subcompact="yes"?>
           <list style="symbols">
-            <t>Client Metadata Name: <spanx style="verb">client_notification_endpoint</spanx></t>
+            <t>Client Metadata Name: <spanx style="verb">backchannel_client_notification_endpoint</spanx></t>
             <t>Client Metadata Description: Endpoint to which a notification will be sent after a CIBA end-user authentication event</t>
             <t>Change Controller: OpenID Foundation MODRNA Working Group - openid-specs-mobile-profile@lists.openid.net</t>
             <t>Specification Document(s): <xref target="registration"/> of this document</t>
@@ -1329,6 +1576,15 @@
           <list style="symbols">
             <t>Client Metadata Name: <spanx style="verb">backchannel_authentication_request_signing_alg</spanx></t>
             <t>Client Metadata Description: The JWS algorithm that the client will use to sign CIBA authentication requests</t>
+            <t>Change Controller: OpenID Foundation MODRNA Working Group - openid-specs-mobile-profile@lists.openid.net</t>
+            <t>Specification Document(s): <xref target="registration"/> of this document</t>
+          </list>
+        </t>
+        <t>
+          <?rfc subcompact="yes"?>
+          <list style="symbols">
+            <t>Client Metadata Name: <spanx style="verb">backchannel_user_code_parameter</spanx></t>
+            <t>Client Metadata Description: Indicates whether the Client must support the CIBA <spanx style="verb">user_code</spanx> parameter.</t>
             <t>Change Controller: OpenID Foundation MODRNA Working Group - openid-specs-mobile-profile@lists.openid.net</t>
             <t>Specification Document(s): <xref target="registration"/> of this document</t>
           </list>
@@ -1352,8 +1608,23 @@
           </list>
         </t>
       </section>
-    </section>
 
+      <section anchor="ClaimsReg" title="JSON Web Token Claims">
+        <t>
+          This specification makes no request of IANA with respect to the "JSON Web Token Claims" registry at
+          <xref target="IANA.JWT"/> established by <xref target="RFC7519"/>.
+          <eref target="https://tools.ietf.org/html/rfc7519#section-4.2">Public Claim Names</eref>
+          where used for the auth_req_id and refresh token hash in the ID Token in <xref target="successful_token_push"/>
+          in order to avoid further congestion of the registry with application specific claims that are
+          unlikely to be of general applicability.
+          For a <xref target="signed_auth_request">Signed Authentication Request</xref>, where
+          the the authentication request parameters are encoded as claims of the request JWT,
+          the context of use is sufficiently constrained so as to safely consider those to be
+          <eref target="https://tools.ietf.org/html/rfc7519#section-4.3">Private Claim Names</eref>.
+
+        </t>
+      </section>
+    </section>
   </middle>
 
   <back>
@@ -1363,9 +1634,8 @@
       <?rfc include="reference.RFC.7519"?> <!-- JWT -->
 
       &OpenID.Core;
-      &OpenID.Registration;
       
-      <?rfc include="reference.I-D.draft-ietf-oauth-mtls-12"?>
+      <?rfc include="reference.RFC.8705"?>
 
     </references>
     
@@ -1374,8 +1644,9 @@
       <?rfc include="reference.RFC.6749"?>
       <?rfc include='reference.RFC.8414'?> <!-- OAuth AS metadata -->
       <?rfc include="reference.RFC.7591"?> <!-- Client Registration -->
+      <?rfc include="reference.RFC.7231"?>
 
-      <?rfc include="reference.I-D.draft-ietf-oauth-device-flow-13"?>
+      <?rfc include="reference.RFC.8628"?>      
 
       <reference anchor="IANA.OAuth.Parameters" target="http://www.iana.org/assignments/oauth-parameters">
         <front>
@@ -1387,116 +1658,42 @@
         </front>
       </reference>
 
-      <reference anchor="ETSI102204" target="https://www.etsi.org/deliver/etsi_ts/102200_102299/102204/01.01.04_60/ts_102204v010104p.pdf">
+      <reference anchor="IANA.JWT" target="http://www.iana.org/assignments/jwt">
         <front>
-          <title>Mobile Commerce (M-COMM) Mobile Signature Service; Web Service Interface</title>
-          <author fullname="ETSI TS 102 204 V1.1.4 (2003-08)" initials="ETSI">
-            <organization abbrev="ETSI">European Telecommunications Standards Institute</organization>
+          <title>JSON Web Token (JWT)</title>
+          <author>
+            <organization>IANA</organization>
           </author>
-          <date year="2003"/>
+          <date/>
         </front>
       </reference>
 
+      <?rfc include="reference.I-D.ietf-oauth-dpop.xml"?>
+      <?rfc include="reference.I-D.ietf-oauth-security-topics.xml"?>
 
     </references>
 
-    <section anchor="SimAppletExample" title="Example Flow">
-      <t>
-        This is a non-normative example where a challenge authentication is launched by the OP to an applet that is running in the
-        end-user device's SIM. Such applet implements an authenticator that validates a Pin Code entered by the end-user.
-      </t>
-      <t>
-        This authenticator would be implemented through the so-called MSSP (Mobile Signature Subscriber Provider) Server.
-        When the Backchannel Authentication Endpoint receives the request to authenticate the user and once it knows the user's MSISDN, it makes a call
-        to the MSSP Server which builds a binary Class 2 SMS that is sent to the SIM card of the user where the applet is located.
-      </t>
-
-      <t>
-        This Class 2 SMS is not really sent directly from the MSSP but through the OTA (Over the air) platform which in turn signs 
-        and encrypts the message using a pair of keys (kyc, kyd) unique per each SIM Card.
-      </t>
-        
-      <t>
-        Once the message reaches the SIM Card, it is decrypted by the CardManager and the signature is verified (thanks to the same pair of keys: kyc, kyd).
-        If everything is ok, the CardManager gives the message to the applet that checks the signature (the another one made by the MSSP) and displays the challenge
-        through a popup using the mobile phone native interface) and the user is prompted to enter a Pin Code that is validated locally.
-        If the Pin Code is correct, the applet builds an OK response and signs it with the same key used by the MSSP to sign the request, this 
-        response is sent as a Class 3 message to the MSSP that checks the signature, and builds the id_token and the access_token to be returned to the Client.
-      </t>
-      <figure>
-        <artwork>
-          <![CDATA[
-
-+-----+                    +-----+                      +-------+                 +-----------+          +-------+
-| RP  |                    | OP  |                      | MSSP  |                 | SIMApplet |          | User  |
-+-----+                    +-----+                      +-------+                 +-----------+          +-------+
-   |                          |                             |                           |                    |
-   | 1. POST /bc-authorize    |                             |                           |                    |
-   |------------------------->|                             |                           |                    |
-   |                          |                             |                           |                    |
-   |           2. HTTP 200 OK |                             |                           |                    |
-   |<-------------------------|                             |                           |                    |
-   |                          |                             |                           |                    |
-   |                          | 3. Authenticate(MSISDN)     |                           |                    |
-   |                          |---------------------------->|                           |                    |
-   |                          |                             |                           |                    |
-   |                          |                             | 4. Challenge              |                    |
-   |                          |                             |-------------------------->|                    |
-   |                          |                             |                           |                    |
-   |                          |                             |                           | 7. Verify Req      |
-   |                          |                             |                           |--------------      |
-   |                          |                             |                           |             |      |
-   |                          |                             |                           |<-------------      |
-   |                          |                             |                           |                    |
-   |                          |                             |                           | 8. Challenge       |
-   |                          |                             |                           |------------------->|
-   |                          |                             |                           |                    |
-   |                          |                             |                           |        9. Pin Code |
-   |                          |                             |                           |<-------------------|
-   |                          |                             |                           |                    |
-   |                          |                             |                           | 10. Verify Pin     |
-   |                          |                             |                           |---------------     |
-   |                          |                             |                           |              |     |
-   |                          |                             |                           |<--------------     |
-   |                          |                             |                           |                    |
-   |                          |                             |           11. Response OK |                    |
-   |                          |                             |<--------------------------|                    |
-   |                          |                             |                           |                    |
-   |                          |                             | 13. Verify Response       |                    |
-   |                          |                             |--------------------       |                    |
-   |                          |                             |                   |       |                    |
-   |                          |                             |<-------------------       |                    |
-   |                          |                             |                           |                    |
-   |                          |       14. Authentication OK |                           |                    |
-   |                          |<----------------------------|                           |                    |
-   |                          |                             |                           |                    |
-   |                          | 15. Generate Tokens         |                           |                    |
-   |                          |--------------------         |                           |                    |
-   |                          |                   |         |                           |                    |
-   |                          |<-------------------         |                           |                    |
-   |                          |                             |                           |                    |
-   |             16. POST /cb |                             |                           |                    |
-   |<-------------------------|                             |                           |                    |
-   |                          |                             |                           |                    |
-
-
-          ]]>
-        </artwork>
-      </figure>
-      <t>
-        Many of the details have advisedly been excluded in order to simplify the flow described. To go into details of how to 
-        implement a Mobile Signature Service look at <xref target="ETSI102204" format="title"/>.
-      </t>
-
-    </section>
-
     <section anchor="Acknowledgements" title="Acknowledgements">
       <t>The following have contributed to the development of this specification.</t>
+      <t>
+        John Bradley,
+        Ralph Bragg,
+        Geoff Graham,
+        Joseph Heenan,
+        Bjorn Hjelm,
+        Takahiko Kawasaki,
+        Torsten Lodderstedt,
+        James Manger,
+        Charles Marais,
+        Nat Sakimura,
+        and
+        Petteri Stenius.
+      </t>
     </section>
 
 
     <section anchor="Notices" title="Notices">
-      <t>Copyright (c) 2015 The OpenID Foundation.</t>
+      <t>Copyright (c) 2018 The OpenID Foundation.</t>
       <t>
         The OpenID Foundation (OIDF) grants to any Contributor, developer, 
         implementer, or other interested party a non-exclusive, royalty free, 
@@ -1596,7 +1793,7 @@
           <t>
             If the OP uses Pairwise Identifiers and the Polling Mechanism to retrieve the token, it is necessary to provide a "jwks_uri" at the registration phase and
             it is MANDATORY for the Client to authenticate the token endpoint using one of this two mechanisms: 
-            Using Mutual TLS PKI method as defined in section 2.1 of <xref target="I-D.ietf-oauth-mtls"/>
+            Using Mutual TLS Self-Signed Certificate method as defined in section 2.2 of draft-ietf-oauth-mtls
             or using the private_key_jwt method as per the section 9 <eref target="https://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication">Client Authentication</eref>
             of the <xref target="OpenID.Core"/>
           </t>
@@ -1610,6 +1807,53 @@
           <t>Introduce a third mode for getting the tokens so now there's 1) Poll, 2) Ping and 3) Push.</t>
           <t>Add AS/OP metadata parameter for the Backchannel Authentication Endpoint.</t>
           <t>More clearly define the authentication request format and client authentication to the Backchannel Authentication Endpoint.</t>
+          <t>Change client_notification_endpoint to backchannel_client_notification_endpoint.</t>
+        </list>
+      </t>
+      <t>-OIDC-CIBA-CORE-01 
+        <list style='symbols'>
+          <t>Changed name to OpenID Connect Client Initiated Backchannel Authentication Flow - Core</t>
+          <t>Removed SimApplet Example</t>
+          <t>Changed Privacy Considerations to be less MNO specific and explain the different identifiers
+          that can be used.</t>
+        </list>
+      </t>
+      <t>-OIDC-CIBA-CORE-02
+        <list style='symbols'>
+          <t>Update the grant type URI to be more generic and not include MODRNA.</t>
+          <t>Add an invalid_binding_message error code that can be used on the Authentication Error Response if the binding_message is unacceptable.</t>
+          <t>Add the requested_expiry Authentication Request parameter.</t>
+          <t>Add a transaction_failed error code to Push Error Payload as a catch-all.</t>
+          <t>Be explicit that expires_in and interval of the Authentication Request Acknowledgement are positive integers represented as JSON numbers.</t>
+        </list>
+      </t>
+      <t>-OIDC-CIBA-CORE-03
+        <list style='symbols'>
+          <t>Explicitly state the expectations for the audience value when JWT assertion based client authentication is used at the Backchannel Authentication Endpoint.</t>
+          <t>Clarify that only an asymmetrically encrypted id_token_hint needs to be decrypted.</t>
+          <t>Example changes: use public key crypto for client auth, make the expires_in values more reasonable,
+            remove userinfo_encrypted_response_alg RSA1_5 use that wasn't needed anyway,
+            update the login hint token to use sub_id rather than subject now that
+            https://tools.ietf.org/html/draft-ietf-secevent-subject-identifiers-04 has a "sub_id" JWT Claim definition,
+            change signed request and hint to use ECDSA so they're a little smaller.</t>
+          <t>Define a default value of 5 seconds for interval.</t>
+          <t>More clearly define Consumption Device and Authentication Device in the intro.</t>
+          <t>Added a security consideration around context metadata.</t>
+          <t>Better describe the use of long polling.</t>
+          <t>Improve text around the PPID mechanism and the guidance around verification of ownership of keys at jwks_uri.</t>
+          <t>Clarify that the auth_req_id value is not valid after successful redemption.</t>
+          <t>Update some references.</t>
+          <t>Add a note instructing clients to look error bodies rather than relying on the HTTP status code alone.</t>
+          <t>Add character restrictions for auth_req_id values.</t>
+          <t>Allow requested expiry to be sent as a number or string and state that extensions profiles may define additional authentication request parameters as any JSON type.</t>
+          <t>Add guidance around clients who poll to quickly.</t>
+          <t>Editorial changes to better introduce the user code mechanism.</t>
+        </list>
+      </t>
+      <t>-OIDC-CIBA-CORE-04
+        <list style='symbols'>
+          <t>Update OAuth MTLS draft reference to RFC 8705.</t>
+          <t>Note in security considerations that the push mode doesn't work with the standardized PoP token issuance methods.</t>
         </list>
       </t>
     </section>
