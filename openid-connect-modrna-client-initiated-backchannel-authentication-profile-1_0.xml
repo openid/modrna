@@ -149,7 +149,8 @@
       <t>
         <list style="hanging">
 		      <t hangText="Sender Constrained Tokens in Push Mode">
-            [MTLS] describes a manner in which access tokens can be bound to a TLS client certificate. In 
+            <xref target="RFC8705">RFC8705: OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access 
+            Tokens</xref> describes a manner in which access tokens can be bound to a TLS client certificate. In 
             standard OAuth 2.0 flows this binding occurs when the token is retrieved from the Token Endpoint. 
             In CIBA Push Mode tokens are not retrieved from the Token Endpoint, however tokens can be bound to 
             the client certificate presented at the Backchannel Authentication Endpoint. OPs who wish to implement 
@@ -157,8 +158,8 @@
             Backchannel Authentication Endpoint (e.g. the SHA-256 Thumbprint) when the CIBA flow is initiated. 
             When issuing the tokens via Push Mode the OP should bind the tokens to the certificate that was 
             presented at the Backchannel Authentication Endpoint. Both the "JWT Certificate Thumbprint 
-            Confirmation Method" and the "Confirmation Method for Token Introspection" described [MTLS] are 
-            applicable to CIBA Push Mode. 
+            Confirmation Method" and the "Confirmation Method for Token Introspection" described 
+            <xref target="RFC8705">RFC8705</xref> are applicable to CIBA Push Mode. 
           </t>
 		  </list>
       </t>
@@ -276,8 +277,6 @@
         </front>
       </reference>
 
-      <?rfc include="reference.I-D.draft-ietf-oauth-mtls-12"?>
-
     </references>
     
     <references title="Informative References">
@@ -285,6 +284,7 @@
       <?rfc include="reference.RFC.6749"?>
       <?rfc include='reference.RFC.8414'?> <!-- OAuth AS metadata -->
       <?rfc include="reference.RFC.7591"?> <!-- Client Registration -->
+      <?rfc include="reference.RFC.8705"?> <!-- Mutual TLS -->
 
       <?rfc include="reference.I-D.draft-ietf-oauth-device-flow-13"?>
 
