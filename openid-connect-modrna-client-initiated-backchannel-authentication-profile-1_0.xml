@@ -142,35 +142,27 @@
    <section anchor="overview" title="Overview">
       <t>Client Initiated Backchannel Authentication (CIBA) enables a Client to initiate the authentication of an end-user 
         by means of out-of-band mechanisms. The <xref target="CIBA.Core">OpenID Connect Client Initiated Backchannel 
-        Authentication Flow</xref> [CIBA Core] defines three ways to deliver the tokens and step 3 will cover the requirements 
-        for this profile.
+        Authentication Flow</xref> [CIBA Core] allows the Client to get the authentication result in three ways: poll, ping or push.
+        This profile supports all three modes, and in addition describes the manner in which tokens can be 
+        sender constrained when using push mode.
       </t>
       <t>
-      <list style="numbers">
-		    <t>
-          The Client shall make an "HTTP POST" request to the Backchannel Authentication Endpoint to ask for end-user
-          authentication. 
-		    </t>
-		    <t>
-          The OP will respond immediately with a unique identifier that identifies that authentication while it tries 
-          to authenticate the user in the background. 
-		    </t>
-		    <t>
-          The Client will receive the ID Token, Access Token and optionally Refresh Token by means of either the Poll or 
-          Push modes. This choice MUST be established by the Client at registration time.
-          <list style="hanging">
-           <t hangText="Poll Mode">
-              When configured in Poll mode, the Client will poll the token endpoint to get a response with the tokens. 
-            </t>
-            <t hangText="Push Mode">
-              When configured in Push mode, the OP will send a request with the tokens to a callback URI previously
-              registered by the Client.
-            </t>
-
-          </list>
-        </t>
+        <list style="hanging">
+		      <t hangText="Sender Constrained Tokens in Push Mode">
+            [MTLS] describes a manner in which access tokens can be bound to a TLS client certificate. In 
+            standard OAuth 2.0 flows this binding occurs when the token is retrieved from the Token Endpoint. 
+            In CIBA Push Mode tokens are not retrieved from the Token Endpoint, however tokens can be bound to 
+            the client certificate presented at the Backchannel Authentication Endpoint. OPs who wish to implement 
+            this functionality should keep some record of the client certifcate that was presented at the 
+            Backchannel Authentication Endpoint (e.g. the SHA-256 Thumbprint) when the CIBA flow is initiated. 
+            When issuing the tokens via Push Mode the OP should bind the tokens to the certificate that was 
+            presented at the Backchannel Authentication Endpoint. Both the "JWT Certificate Thumbprint 
+            Confirmation Method" and the "Confirmation Method for Token Introspection" described [MTLS] are 
+            applicable to CIBA Push Mode. 
+          </t>
 		  </list>
       </t>
+      </section>
       <section anchor="use_cases" title="Examples of Use Cases">
         <t>The following use cases are non-normative examples to illustrate the usage of this specification.</t>
         <t>
@@ -213,10 +205,10 @@
 
     <section anchor="security_considerations" title="Security Considerations">
       <t>
-       While this profile suports CIBA push mode, implementers should only implement that mode if 
-       the constraints of an environment require it, e.g. high latency environments. Poll mode 
-       is preferred as this method of token delivery is the same as other OAuth 2.0  
-       based flows, and therefore more likely to have had appropriate security review. 
+       Implementers should be aware that push mode has a different security model to standard 
+       OAuth 2.0 flows, i.e. tokens are pushed to the RP rather than being retrieved from the 
+       Token Endpoint. Implementers should consider issuing sender constrained access tokens 
+       to mitigate the risk of the tokens being intercepted.
       </t>
 
     </section>
