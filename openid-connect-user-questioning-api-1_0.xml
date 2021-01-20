@@ -50,7 +50,7 @@
 	</address>
 	</author>
 	
-    <date day='15' month='July' year='2020'/>
+    <date day='20' month='January' year='2021'/>
 	
     <workgroup>OpenID MODRNA Working Group</workgroup>
 	
@@ -1404,151 +1404,155 @@ The following is a non-normative example.
 <back>
  
 	<references title='Normative References'>
-	<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.2119"?>
-	<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.4627"?>
-	<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.5322"?>
-	<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6749"?>
-	<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6750"?>
+			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.2119"?>
+			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.4627"?>
+			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.5322"?>
+			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6749"?>
+			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6750"?>
+			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.8414"?>
 
-		<reference anchor='OpenID.Core'>
-		<front>
-		<title>OpenID Connect Standard 1.0</title>
-		<author fullname="Nat Sakimura" initials="N." surname='Sakimura'>
-		<organization abbrev='NRI'>Nomura Research Institute, Ltd.</organization>
-		</author>
-		<author fullname="John Bradley" initials="J." surname='Bradley'>
-		<organization abbrev='Ping Identity'>Ping Identity</organization>
-		</author>
-		<author fullname="Michael B. Jones" initials="M.B." surname='Jones'>
-		<organization abbrev='Microsoft'>Microsoft</organization>
-		</author>
-		<author fullname="Breno de Medeiros" initials="B." surname='de Medeiros'>
-		<organization abbrev='Google'>Google</organization>
-		</author>
-		<author fullname="Chuck Mortimore" initials="C." surname='Mortimore'>
-		<organization abbrev='Salesforce'>Salesforce</organization>
-		</author>
-		<author fullname="Edmund Jay" initials="E." surname='Jay'>
-		<organization abbrev='Illumila'>Illumila</organization>
-		</author>
-		<date day="19" month="December" year='2013'/>
-		</front>
-		<format target='http://openid.net/specs/openid-connect-core-1_0.html' type='HTML'/>
-		</reference>
-	
-		<reference anchor='OpenID.Registration'>
-		<front>
-		<title>OpenID Connect Dynamic Client Registration 1.0</title>
-		<author fullname="Nat Sakimura" initials="N." surname='Sakimura'>
-		<organization abbrev='NRI'>Nomura Research Institute, Ltd.</organization>
-		</author>
-		<author fullname="John Bradley" initials="J." surname='Bradley'>
-		<organization abbrev='Ping Identity'>Ping Identity</organization>
-		</author>
-		<author fullname="Michael B. Jones" initials="M.B." surname='Jones'>
-		<organization abbrev='Microsoft'>Microsoft</organization>
-		</author>
-		<date day="19" month="December" year='2013'/>
-		</front>
-		<format target='http://openid.net/specs/openid-connect-registration-1_0-19.html' type='HTML'/>
-		</reference>
-	
-		<reference anchor='OpenID.Discovery'>
-		<front>
-		<title>OpenID Connect Discovery 1.0</title>
-		<author fullname="Nat Sakimura" initials="N." surname='Sakimura'>
-		<organization abbrev='NRI'>Nomura Research Institute, Ltd.</organization>
-		</author>
-		<author fullname="John Bradley" initials="J." surname='Bradley'>
-		<organization abbrev='Ping Identity'>Ping Identity</organization>
-		</author>
-		<author fullname="Michael B. Jones" initials="M.B." surname='Jones'>
-		<organization abbrev='Microsoft'>Microsoft</organization>
-		</author>
-		<author fullname="Edmund Jay" initials="E." surname='Jay'>
-		<organization abbrev='Illumila'>Illumila</organization>
-		</author>
-		<date day="16" month="September" year='2014'/>
-		</front>
-		<format target='http://openid.net/specs/openid-connect-discovery-1_0.html' type='HTML'/>
-		</reference>
-	
-		<reference anchor='JWT'>
-		<front>
-		<title>JSON Web Token (JWT)</title>
-		<author fullname="Michael B. Jones" initials="M.B." surname='Jones'>
-		<organization abbrev='Microsoft'>Microsoft</organization>
-		</author>
-		<author fullname="John Bradley" initials="J." surname='Bradley'>
-		<organization abbrev='Ping Identity'>Ping Identity</organization>
-		</author>
-		<author fullname="Nat Sakimura" initials="N." surname='Sakimura'>
-		<organization abbrev='NRI'>Nomura Research Institute, Ltd.</organization>
-		</author>
-		<date day="28" month="May" year='2013'/>
-		</front>
-		<seriesInfo value="draft-ietf-oauth-json-web-token" name='Internet-Draft'/>
-		<format target='http://tools.ietf.org/html/draft-ietf-oauth-json-web-token-08' type='HTML'/>
-		</reference>
-	
-		<reference anchor="JWS" target="http://tools.ietf.org/html/rfc7515">
-		<front>
-		<title>JSON Web Signature (JWS)</title>
-		<author fullname="Michael B. Jones" initials="M.B." surname="Jones">
-		<organization abbrev="Microsoft">Microsoft</organization>
-		</author>
-		<author fullname="John Bradley" initials="J." surname="Bradley">
-		<organization abbrev="Ping Identity">Ping Identity</organization>
-		</author>
-		<author fullname="Nat Sakimura" initials="N." surname="Sakimura">
-		<organization abbrev="NRI">Nomura Research Institute, Ltd.</organization>
-		</author>
-		<date month="May" year="2015" />
-		</front>
-		<seriesInfo name="RFC" value="7515"/>
-		<seriesInfo name="DOI" value="10.17487/RFC7515"/>
-		</reference>
-
-		<reference anchor="JWE" target="http://tools.ietf.org/html/rfc7516">
-		<front>
-		<title>JSON Web Encryption (JWE)</title>
-		<author fullname="Michael B. Jones" initials="M.B." surname="Jones">
-		<organization>Microsoft</organization>
-		</author>
-		<author fullname="Eric Rescorla" initials="E." surname="Rescorla">
-		<organization>RTFM, Inc.</organization>
-		</author>
-		<author fullname="Joe Hildebrand" initials="J." surname="Hildebrand">
-		<organization>Cisco Systems, Inc.</organization>
-		</author>
-		<date month="May" year="2015" />
-		</front>
-		<seriesInfo name="RFC" value="7516"/>
-		<seriesInfo name="DOI" value="10.17487/RFC7516"/>
-		</reference>
-	
-		<reference anchor="RFC20" target="http://www.rfc-editor.org/info/rfc20">
-		<front>
-		<title>ASCII format for Network Interchange</title>
-		<author fullname="Vint Cerf" surname="Cerf" initials="V.">
-		<organization>University California Los Angeles (UCLA)</organization>
-		</author>
-		<date month="October" year="1969"/>
-		</front>
-		<seriesInfo name="STD" value="80"/>
-		<seriesInfo name="RFC" value="20"/>
-		<seriesInfo name="DOI" value="10.17487/RFC0020"/>
-		</reference>
+			<reference anchor='OpenID.Core' target='https://openid.net/specs/openid-connect-core-1_0.html'>
+			<front>
+			<title>OpenID Connect Standard 1.0</title>
+			<author fullname="Nat Sakimura" initials="N." surname='Sakimura'>
+			<organization abbrev='NRI'>Nomura Research Institute, Ltd.</organization>
+			</author>
+			<author fullname="John Bradley" initials="J." surname='Bradley'>
+			<organization abbrev='Ping Identity'>Ping Identity</organization>
+			</author>
+			<author fullname="Michael B. Jones" initials="M.B." surname='Jones'>
+			<organization abbrev='Microsoft'>Microsoft</organization>
+			</author>
+			<author fullname="Breno de Medeiros" initials="B." surname='de Medeiros'>
+			<organization abbrev='Google'>Google</organization>
+			</author>
+			<author fullname="Chuck Mortimore" initials="C." surname='Mortimore'>
+			<organization abbrev='Salesforce'>Salesforce</organization>
+			</author>
+																																									  
+		 
+																																												 
+			<author fullname="Edmund Jay" initials="E." surname='Jay'>
+			<organization abbrev='Illumila'>Illumila</organization>
+			</author>
+			<date day="19" month="December" year='2013'/>
+			</front>
+									 
+									 
+																																										   
+			</reference>
 		
-		<reference anchor="E.164" target="http://www.itu.int/rec/T-REC-E.164-201011-I/en">
-		<front>
-		<title>E.164: The international public telecommunication numbering plan</title>
-		<author fullname="International Telecommunication Union">
-		<organization abbrev="ITU">International Telecommunication Union</organization>
-		</author>
-		<date year="2010" />
-		</front>
-		</reference>
+			<reference anchor='OpenID.Registration' target='https://openid.net/specs/openid-connect-registration-1_0.html'>
+			<front>
+			<title>OpenID Connect Dynamic Client Registration 1.0</title>
+			<author fullname="Nat Sakimura" initials="N." surname='Sakimura'>
+			<organization abbrev='NRI'>Nomura Research Institute, Ltd.</organization>
+			</author>
+			<author fullname="John Bradley" initials="J." surname='Bradley'>
+			<organization abbrev='Ping Identity'>Ping Identity</organization>
+			</author>
+			<author fullname="Michael B. Jones" initials="M.B." surname='Jones'>
+			<organization abbrev='Microsoft'>Microsoft</organization>
+			</author>
+			<date day="19" month="December" year='2013'/>
+			</front>
+			</reference>
+		
+			<reference anchor='OpenID.Discovery' target='https://openid.net/specs/openid-connect-discovery-1_0.html'>
+			<front>
+			<title>OpenID Connect Discovery 1.0</title>
+			<author fullname="Nat Sakimura" initials="N." surname='Sakimura'>
+			<organization abbrev='NRI'>Nomura Research Institute, Ltd.</organization>
+			</author>
+			<author fullname="John Bradley" initials="J." surname='Bradley'>
+			<organization abbrev='Ping Identity'>Ping Identity</organization>
+			</author>
+			<author fullname="Michael B. Jones" initials="M.B." surname='Jones'>
+			<organization abbrev='Microsoft'>Microsoft</organization>
+			</author>
+			<author fullname="Edmund Jay" initials="E." surname='Jay'>
+			<organization abbrev='Illumila'>Illumila</organization>
+			</author>
+			<date day="16" month="September" year='2014'/>
+			</front>
+			</reference>
+		
+			<reference anchor='JWT' target='https://tools.ietf.org/html/rfc7519'>
+			<front>
+			<title>JSON Web Token (JWT)</title>
+			<author fullname="Michael B. Jones" initials="M.B." surname='Jones'>
+			<organization abbrev='Microsoft'>Microsoft</organization>
+			</author>
+			<author fullname="John Bradley" initials="J." surname='Bradley'>
+			<organization abbrev='Ping Identity'>Ping Identity</organization>
+			</author>
+			<author fullname="Nat Sakimura" initials="N." surname='Sakimura'>
+			<organization abbrev='NRI'>Nomura Research Institute, Ltd.</organization>
+			</author>
+			<date month="May" year='2015'/>
+			</front>
+			<seriesInfo name="RFC" value="7519"/>
+			<seriesInfo name="DOI" value="10.17487/RFC7519"/>
+			</reference>
+			
+			<reference anchor="JWS" target="https://tools.ietf.org/html/rfc7515">
+			<front>
+			<title>JSON Web Signature (JWS)</title>
+			<author fullname="Michael B. Jones" initials="M.B." surname="Jones">
+			<organization abbrev="Microsoft">Microsoft</organization>
+			</author>
+			<author fullname="John Bradley" initials="J." surname="Bradley">
+			<organization abbrev="Ping Identity">Ping Identity</organization>
+			</author>
+			<author fullname="Nat Sakimura" initials="N." surname="Sakimura">
+			<organization abbrev="NRI">Nomura Research Institute, Ltd.</organization>
+			</author>
+			<date month="May" year="2015" />
+			</front>
+			<seriesInfo name="RFC" value="7515"/>
+			<seriesInfo name="DOI" value="10.17487/RFC7515"/>
+			</reference>
+
+			<reference anchor="JWE" target="https://tools.ietf.org/html/rfc7516">
+			<front>
+			<title>JSON Web Encryption (JWE)</title>
+			<author fullname="Michael B. Jones" initials="M.B." surname="Jones">
+			<organization>Microsoft</organization>
+			</author>
+			<author fullname="Eric Rescorla" initials="E." surname="Rescorla">
+			<organization>RTFM, Inc.</organization>
+			</author>
+			<author fullname="Joe Hildebrand" initials="J." surname="Hildebrand">
+			<organization>Cisco Systems, Inc.</organization>
+			</author>
+			<date month="May" year="2015" />
+			</front>
+			<seriesInfo name="RFC" value="7516"/>
+			<seriesInfo name="DOI" value="10.17487/RFC7516"/>
+			</reference>
+		
+			<reference anchor="RFC20" target="http://www.rfc-editor.org/info/rfc20">
+			<front>
+			<title>ASCII format for Network Interchange</title>
+			<author fullname="Vint Cerf" surname="Cerf" initials="V.">
+			<organization>University California Los Angeles (UCLA)</organization>
+			</author>
+			<date month="October" year="1969"/>
+			</front>
+			<seriesInfo name="STD" value="80"/>
+			<seriesInfo name="RFC" value="20"/>
+			<seriesInfo name="DOI" value="10.17487/RFC0020"/>
+			</reference>
+			
+			<reference anchor="E.164" target="https://www.itu.int/rec/T-REC-E.164-201011-I/en">
+			<front>
+			<title>E.164: The international public telecommunication numbering plan</title>
+			<author fullname="International Telecommunication Union">
+			<organization abbrev="ITU">International Telecommunication Union</organization>
+			</author>
+			<date year="2010" />
+			</front>
+			</reference>
 		
 	</references>
 
