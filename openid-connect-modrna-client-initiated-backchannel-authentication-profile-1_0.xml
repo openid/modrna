@@ -223,12 +223,11 @@
 
     <section anchor="privacy_considerations" title="Privacy Considerations">
       <t>
-        Using MODRNA CIBA Profile it is possible for the Client
-        to authenticate a user without knowing e.g. the MSISDN of the user.
-        Users might be reluctant to provide their MSISDN to Clients because they fear
-        misuse through automated calls or their number being leaked.
-        The login hint token can be encrypted in order to protect the user's MSISDN from 
-        being revealed to the Client unintentionally.
+        The use of a discovery service that issues encrypted <spanx style="verb">login_hint_tokens</spanx>
+        can enable a Client to obtain tokens for a user without sensitive identity attributes (e.g. MSISDN) 
+        being revealed to the Client. However in many scenarios the user will already have given sensitive
+        identity attribues to the Client in order for the Client to pass to the discovery service. Implementers
+        should not assume that the use of a discovery services brings greater privacy.
       </t>
 
       <t>
