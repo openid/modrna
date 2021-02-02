@@ -149,10 +149,12 @@
       <t>
         <list style="hanging">
 		      <t hangText="Sender Constrained Tokens in Push Mode">
-            <xref target="RFC8705">RFC8705: OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access 
-            Tokens</xref> describes a manner in which access tokens can be bound to a TLS client certificate. In 
-            standard OAuth 2.0 flows this binding occurs when the token is retrieved from the Token Endpoint. 
-            In CIBA Push Mode tokens are not retrieved from the Token Endpoint, however tokens can be bound to 
+            Any sender constraining method that relies on the Client presenting key material (i.e a certificate or a public key) 
+            at the Token Endpoint can be adapted to work with CIBA. For example, <xref target="RFC8705">RFC8705: 
+            OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</xref> describes how 
+            access tokens can be bound to a TLS client certificate. In standard OAuth 2.0 flows 
+            this binding occurs when the token is retrieved from the Token Endpoint. In CIBA Push Mode tokens are 
+            not retrieved from the Token Endpoint, however tokens can be bound to 
             the client certificate presented at the Backchannel Authentication Endpoint. OPs who wish to implement 
             this functionality should keep some record of the client certifcate that was presented at the 
             Backchannel Authentication Endpoint (e.g. the SHA-256 Thumbprint) when the CIBA flow is initiated. 
