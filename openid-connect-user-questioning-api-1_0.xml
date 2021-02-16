@@ -50,7 +50,7 @@
 	</address>
 	</author>
 	
-    <date day='20' month='January' year='2021'/>
+    <date day='16' month='February' year='2021'/>
 	
     <workgroup>OpenID MODRNA Working Group</workgroup>
 	
@@ -388,7 +388,7 @@ These steps are illustrated in the following diagram:
 	Instead, references to keys used are communicated in advance using Discovery and Registration parameters, per <xref target="SigEnc"/>.
 	</t>
 	<t>
-	The Header Parameter <spanx style="verb">typ</spanx> SHALL use the value "UST", in order to avoid misuse between User Statement Tokens and ID Tokens.
+	The Header Parameter <spanx style="verb">typ</spanx> SHALL use the value "UST+jwt", in order to avoid misuse between User Statement Tokens and ID Tokens.
 	</t>
 	<t>
 	The Claims <spanx style="verb">iat</spanx>, <spanx style="verb">exp</spanx> and <spanx style="verb">nonce</spanx> MUST NOT be used within the User Statement Token, in order to avoid misuse between User Statement Tokens and ID Tokens.
@@ -425,20 +425,20 @@ Signing the User Statement Token with the <spanx style="verb">RS256</spanx> algo
 results in this Object value (with line wraps within values for display purposes only):
 </preamble>
 <artwork><![CDATA[
-eyJhbGciOiJSUzI1NiIsInR5cCI6IlVTVCIsImtpZCI6ImsyYmRjIn0.eyJxdWVzdG
-lvbl9pZCI6Ijk4NGRjYzdkM2Q0ZDRiMGY5ZjgwMjJlMzQ0ZjkiLCJpc3MiOiJodHRw
-czovL3NlcnZlci5leGFtcGxlLmNvbSIsImF1ZCI6WyJzOFYzd204SVhNVzZUYm9hel
-haWCJdLCJzdWIiOiJnMTE3WUJ0Q1pPM21BS1BRS1A4byIsInVzZXJfaWQiOiIrMzM2
-MTIzNDU2NzgiLCJ1c2VyX2lkX3R5cGUiOiJtc2lzZG4iLCJxdWVzdGlvbl9kaXNwbG
-F5ZWQiOiJXaGljaCBpcyAuLi4_IiwiZGlzcGxheWVkX3N0YXRlbWVudHMiOlsiYmx1
-ZSIsInJlZCIsInllbGxvdyJdLCJzdGF0ZW1lbnQiOiJyZWQiLCJzdGF0ZW1lbnRfZG
-F0ZSI6MTMxMTI4Mjk3NSwidXNlZF9hY3IiOiIyIiwidXNlZF9hbXIiOlsiQ0xJQ0tf
-T0siXX0.sWGwjPQ6vS5F0ZD4k9quLbDfDs3PqdZZoXtYzfLQyCLoVYO0e5QEdp17X9
-WmO8mG5fXmO9LCtribR647CEaclnUOAjWEicyIVu4dFhAx2UU_DfUbUFd3YHcQ8wmp
-zp0JeBjaZ-6jswiXJz-kgGBWWZWrax9Qq2vZlf3DinvpPksASt55zwd-EiPE8Ghcbw
-Xs10K2nvBC0o3yLvRx83mJgCU1expmOzWqozX6vTJ6vi8MWRmPESuCIaaYD7V59l3N
-mciGhLEV-1iSeqXwnmrW61prsNGOSaF2F-d_15vjNes_fhWtPuCb5-AJtPn3XW1oRg
-fmr4qBdssRO2zoNHrlUQ
+eyJhbGciOiJSUzI1NiIsInR5cCI6IlVTVCtqd3QiLCJraWQiOiJrMmJkYyJ9.eyJxd
+WVzdGlvbl9pZCI6Ijk4NGRjYzdkM2Q0ZDRiMGY5ZjgwMjJlMzQ0ZjkiLCJpc3MiOiJ
+odHRwczovL3NlcnZlci5leGFtcGxlLmNvbSIsImF1ZCI6WyJzOFYzd204SVhNVzZUY
+m9helhaWCJdLCJzdWIiOiJnMTE3WUJ0Q1pPM21BS1BRS1A4byIsInVzZXJfaWQiOiI
+rMzM2MTIzNDU2NzgiLCJ1c2VyX2lkX3R5cGUiOiJtc2lzZG4iLCJxdWVzdGlvbl9ka
+XNwbGF5ZWQiOiJXaGljaCBpcyAuLi4_IiwiZGlzcGxheWVkX3N0YXRlbWVudHMiOls
+iYmx1ZSIsInJlZCIsInllbGxvdyJdLCJzdGF0ZW1lbnQiOiJyZWQiLCJzdGF0ZW1lb
+nRfZGF0ZSI6MTMxMTI4Mjk3NSwidXNlZF9hY3IiOiIyIiwidXNlZF9hbXIiOlsiQ0x
+JQ0tfT0siXX0.QhpFpq3p6QSMkwlw9FSAGFA_NUvXcdBzhaEDxCnubL2D4yPFD6Gzc
+wFcm0wT-rMfOlpgCaOp1PbPNW8u2AuOVIC_9SROfuJfw4OJKH8OAJj9CsyhIA1nMan
+azBzkLY1uYP-ZfE2p_u2SD3P217oNPohyR8mjkRGf0pJyQAXRZgUgVupKNWLKHL6hb
+Vnr5FzToXQjrrnigl8dNs9iwjXsKSj5bMQ1rw0BQah83rDCh4hbCTc25edSi-_dtPW
+pMfvXgF4gFUAVt3IVCSOS5OW7iYeLpIVPxJg1Ib2YuGxNnVJsdVKnTu1lVElop3LU0
+PeUM6hPhirbHjBjFPSB4ivPnw
 ]]></artwork>
 </figure>
 
@@ -978,21 +978,21 @@ Content-Type: application/json
 Content-Length: xxx
 
 {
-    "user_statement_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IlVTVCIsImtp
-    ZCI6ImsyYmRjIn0.eyJxdWVzdGlvbl9pZCI6Ijk4NGRjYzdkM2Q0ZDRiMGY5Zjgw
-    MjJlMzQ0ZjkiLCJpc3MiOiJodHRwczovL3NlcnZlci5leGFtcGxlLmNvbSIsImF1
-    ZCI6WyJzOFYzd204SVhNVzZUYm9helhaWCJdLCJzdWIiOiJnMTE3WUJ0Q1pPM21B
-    S1BRS1A4byIsInVzZXJfaWQiOiIrMzM2MTIzNDU2NzgiLCJ1c2VyX2lkX3R5cGUi
-    OiJtc2lzZG4iLCJxdWVzdGlvbl9kaXNwbGF5ZWQiOiJXaGljaCBpcyAuLi4_Iiwi
-    ZGlzcGxheWVkX3N0YXRlbWVudHMiOlsiYmx1ZSIsInJlZCIsInllbGxvdyJdLCJz
-    dGF0ZW1lbnQiOiJyZWQiLCJzdGF0ZW1lbnRfZGF0ZSI6MTMxMTI4Mjk3NSwidXNl
-    ZF9hY3IiOiIyIiwidXNlZF9hbXIiOlsiQ0xJQ0tfT0siXX0.sWGwjPQ6vS5F0ZD4
-    k9quLbDfDs3PqdZZoXtYzfLQyCLoVYO0e5QEdp17X9WmO8mG5fXmO9LCtribR647
-    CEaclnUOAjWEicyIVu4dFhAx2UU_DfUbUFd3YHcQ8wmpzp0JeBjaZ-6jswiXJz-k
-    gGBWWZWrax9Qq2vZlf3DinvpPksASt55zwd-EiPE8GhcbwXs10K2nvBC0o3yLvRx
-    83mJgCU1expmOzWqozX6vTJ6vi8MWRmPESuCIaaYD7V59l3NmciGhLEV-1iSeqXw
-    nmrW61prsNGOSaF2F-d_15vjNes_fhWtPuCb5-AJtPn3XW1oRgfmr4qBdssRO2zo
-    NHrlUQ"
+    "user_statement_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IlVTVCtqd3Qi
+    LCJraWQiOiJrMmJkYyJ9.eyJxdWVzdGlvbl9pZCI6Ijk4NGRjYzdkM2Q0ZDRiMGY
+    5ZjgwMjJlMzQ0ZjkiLCJpc3MiOiJodHRwczovL3NlcnZlci5leGFtcGxlLmNvbSI
+    sImF1ZCI6WyJzOFYzd204SVhNVzZUYm9helhaWCJdLCJzdWIiOiJnMTE3WUJ0Q1p
+    PM21BS1BRS1A4byIsInVzZXJfaWQiOiIrMzM2MTIzNDU2NzgiLCJ1c2VyX2lkX3R
+    5cGUiOiJtc2lzZG4iLCJxdWVzdGlvbl9kaXNwbGF5ZWQiOiJXaGljaCBpcyAuLi4
+    _IiwiZGlzcGxheWVkX3N0YXRlbWVudHMiOlsiYmx1ZSIsInJlZCIsInllbGxvdyJ
+    dLCJzdGF0ZW1lbnQiOiJyZWQiLCJzdGF0ZW1lbnRfZGF0ZSI6MTMxMTI4Mjk3NSw
+    idXNlZF9hY3IiOiIyIiwidXNlZF9hbXIiOlsiQ0xJQ0tfT0siXX0.QhpFpq3p6QS
+    Mkwlw9FSAGFA_NUvXcdBzhaEDxCnubL2D4yPFD6GzcwFcm0wT-rMfOlpgCaOp1Pb
+    PNW8u2AuOVIC_9SROfuJfw4OJKH8OAJj9CsyhIA1nManazBzkLY1uYP-ZfE2p_u2
+    SD3P217oNPohyR8mjkRGf0pJyQAXRZgUgVupKNWLKHL6hbVnr5FzToXQjrrnigl8
+    dNs9iwjXsKSj5bMQ1rw0BQah83rDCh4hbCTc25edSi-_dtPWpMfvXgF4gFUAVt3I
+    VCSOS5OW7iYeLpIVPxJg1Ib2YuGxNnVJsdVKnTu1lVElop3LU0PeUM6hPhirbHjB
+    jFPSB4ivPnw"
 }
 </artwork>
 </figure>
@@ -1097,21 +1097,21 @@ Authorization: Bearer vO4n2DAeRrcWE0VAlo4I
 Content-Length: xxx
 
 {
-    "user_statement_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IlVTVCIsImtp
-    ZCI6ImsyYmRjIn0.eyJxdWVzdGlvbl9pZCI6Ijk4NGRjYzdkM2Q0ZDRiMGY5Zjgw
-    MjJlMzQ0ZjkiLCJpc3MiOiJodHRwczovL3NlcnZlci5leGFtcGxlLmNvbSIsImF1
-    ZCI6WyJzOFYzd204SVhNVzZUYm9helhaWCJdLCJzdWIiOiJnMTE3WUJ0Q1pPM21B
-    S1BRS1A4byIsInVzZXJfaWQiOiIrMzM2MTIzNDU2NzgiLCJ1c2VyX2lkX3R5cGUi
-    OiJtc2lzZG4iLCJxdWVzdGlvbl9kaXNwbGF5ZWQiOiJXaGljaCBpcyAuLi4_Iiwi
-    ZGlzcGxheWVkX3N0YXRlbWVudHMiOlsiYmx1ZSIsInJlZCIsInllbGxvdyJdLCJz
-    dGF0ZW1lbnQiOiJyZWQiLCJzdGF0ZW1lbnRfZGF0ZSI6MTMxMTI4Mjk3NSwidXNl
-    ZF9hY3IiOiIyIiwidXNlZF9hbXIiOlsiQ0xJQ0tfT0siXX0.sWGwjPQ6vS5F0ZD4
-    k9quLbDfDs3PqdZZoXtYzfLQyCLoVYO0e5QEdp17X9WmO8mG5fXmO9LCtribR647
-    CEaclnUOAjWEicyIVu4dFhAx2UU_DfUbUFd3YHcQ8wmpzp0JeBjaZ-6jswiXJz-k
-    gGBWWZWrax9Qq2vZlf3DinvpPksASt55zwd-EiPE8GhcbwXs10K2nvBC0o3yLvRx
-    83mJgCU1expmOzWqozX6vTJ6vi8MWRmPESuCIaaYD7V59l3NmciGhLEV-1iSeqXw
-    nmrW61prsNGOSaF2F-d_15vjNes_fhWtPuCb5-AJtPn3XW1oRgfmr4qBdssRO2zo
-    NHrlUQ"
+    "user_statement_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IlVTVCtqd3Qi
+    LCJraWQiOiJrMmJkYyJ9.eyJxdWVzdGlvbl9pZCI6Ijk4NGRjYzdkM2Q0ZDRiMGY
+    5ZjgwMjJlMzQ0ZjkiLCJpc3MiOiJodHRwczovL3NlcnZlci5leGFtcGxlLmNvbSI
+    sImF1ZCI6WyJzOFYzd204SVhNVzZUYm9helhaWCJdLCJzdWIiOiJnMTE3WUJ0Q1p
+    PM21BS1BRS1A4byIsInVzZXJfaWQiOiIrMzM2MTIzNDU2NzgiLCJ1c2VyX2lkX3R
+    5cGUiOiJtc2lzZG4iLCJxdWVzdGlvbl9kaXNwbGF5ZWQiOiJXaGljaCBpcyAuLi4
+    _IiwiZGlzcGxheWVkX3N0YXRlbWVudHMiOlsiYmx1ZSIsInJlZCIsInllbGxvdyJ
+    dLCJzdGF0ZW1lbnQiOiJyZWQiLCJzdGF0ZW1lbnRfZGF0ZSI6MTMxMTI4Mjk3NSw
+    idXNlZF9hY3IiOiIyIiwidXNlZF9hbXIiOlsiQ0xJQ0tfT0siXX0.QhpFpq3p6QS
+    Mkwlw9FSAGFA_NUvXcdBzhaEDxCnubL2D4yPFD6GzcwFcm0wT-rMfOlpgCaOp1Pb
+    PNW8u2AuOVIC_9SROfuJfw4OJKH8OAJj9CsyhIA1nManazBzkLY1uYP-ZfE2p_u2
+    SD3P217oNPohyR8mjkRGf0pJyQAXRZgUgVupKNWLKHL6hbVnr5FzToXQjrrnigl8
+    dNs9iwjXsKSj5bMQ1rw0BQah83rDCh4hbCTc25edSi-_dtPWpMfvXgF4gFUAVt3I
+    VCSOS5OW7iYeLpIVPxJg1Ib2YuGxNnVJsdVKnTu1lVElop3LU0PeUM6hPhirbHjB
+    jFPSB4ivPnw"
 }
 </artwork>
 </figure>
@@ -1386,7 +1386,7 @@ The following is a non-normative example.
 		
 		<section anchor="typUST" title="Specific value for the typ Header Parameter of User Statement Tokens">
 		<t>	
-		The "typ" Header Parameter value of User Statement Tokens SHALL be "UST".
+		The "typ" Header Parameter value of User Statement Tokens SHALL be "UST+jwt".
 		This value indicates that the object is a User Statement Token and avoid misuse, and especially confusion with ID Tokens.
 		It is RECOMMENDED that OP allowing incoming JWT (e.g. Request Object in <xref target='OpenID.Core'/>) check their "typ" Header Parameter value to prevent misuse.
 		</t>
