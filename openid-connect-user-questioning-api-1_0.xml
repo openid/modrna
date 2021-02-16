@@ -50,7 +50,7 @@
 	</address>
 	</author>
 	
-    <date day='20' month='January' year='2021'/>
+    <date day='16' month='February' year='2021'/>
 	
     <workgroup>OpenID MODRNA Working Group</workgroup>
 	
@@ -1422,13 +1422,13 @@ The following is a non-normative example.
 		
 		<section anchor='IANAMediaType' title="Media Type">
 			<t>
-			This section registers the "application/UST" media type <xref target="RFC2046"/> in the "Media Types" registry <xref target="IANA.MediaTypes"/> in the manner described in <xref target="RFC6838"/>, which can be used to indicate that the content is a User Statement Token.
+			This section registers the "application/UST+jwt" media type <xref target="RFC2046"/> in the "Media Types" registry <xref target="IANA.MediaTypes"/> in the manner described in <xref target="RFC6838"/>, which can be used to indicate that the content is a User Statement Token.
 			</t>
 			<t>
 			<list style="symbols">
 			<?rfc subcompact="yes"?>
 			<t>Type name: application</t>
-			<t>Subtype name: UST</t>
+			<t>Subtype name: UST+jwt</t>
 			<t>Required parameters: n/a</t>
 			<t>Optional parameters: n/a</t>
 			<t>
