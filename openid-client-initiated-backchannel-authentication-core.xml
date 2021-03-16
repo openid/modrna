@@ -1854,6 +1854,7 @@
         <list style='symbols'>
           <t>Update OAuth MTLS draft reference to RFC 8705.</t>
           <t>Note in security considerations that the push mode doesn't work with the standardized PoP token issuance methods.</t>
+          <t>Update login_hint_token example to align with change in subject identifiers draft where "subject_type" is now "format".</t>
         </list>
       </t>
     </section>
