@@ -94,7 +94,7 @@
 		<section anchor='terminology' title='Terminology'>
 		<t>
 		This specification uses the terms "Access Token", "Resource Server", and "Client" defined by <xref target='RFC6749'>OAuth 2.0</xref>, 
-		the terms "JSON Web Token (JWT)",	"JWT Claims Set", and "Nested JWT" defined by <xref target="JWT">JSON Web Token (JWT)</xref>, 
+		the terms "JSON Web Token (JWT)", "JWT Claims Set", and "Nested JWT" defined by <xref target="JWT">JSON Web Token (JWT)</xref>, 
 		and the terms "Header Parameter" and "JOSE Header" defined by <xref target="JWS">JSON Web Signature (JWS)</xref>. 
 		This specification also defines the following terms: 
 		<list style='hanging'>
@@ -524,11 +524,11 @@ W53am_UZZ3tZbFTIh557JICWKHlWj5uzeJXaw",
 			</t>
 			<!---->
 			<t hangText="user_questioning_request_endpoint">
-			The URL of User Questioning Request Endpoint MUST be configured as the value of <spanx style="verb">user_questioning_request_endpoint</spanx>.
+			The URL of User Questioning Request Endpoint MUST be configured as the value of <spanx style="verb">user_questioning_request_endpoint</spanx>. The <spanx style="verb">user_questioning_request_endpoint</spanx> MUST be a URL using the https scheme.
 			</t>
 			<!---->
 			<t hangText="user_questioning_polling_endpoint">
-			The URL of User Questioning Polling Endpoint MUST be configured as the value of <spanx style="verb">user_questioning_polling_endpoint</spanx>. The <spanx style="verb">user_questioning_polling_endpoint</spanx> MAY contain query parameters, but MUST NOT contain a fragment.
+			The URL of User Questioning Polling Endpoint MUST be configured as the value of <spanx style="verb">user_questioning_polling_endpoint</spanx>. The <spanx style="verb">user_questioning_polling_endpoint</spanx> MUST be a URL using the https scheme. The <spanx style="verb">user_questioning_polling_endpoint</spanx> MAY contain query parameters, but MUST NOT contain a fragment.
 			</t>
 			<!---->
 			<t hangText="amr_list">
