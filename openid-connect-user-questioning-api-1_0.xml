@@ -50,7 +50,7 @@
 	</address>
 	</author>
 	
-    <date day='16' month='February' year='2021'/>
+    <date day='13' month='April' year='2021'/>
 	
     <workgroup>OpenID MODRNA Working Group</workgroup>
 	
@@ -1474,12 +1474,15 @@ The following is a non-normative example.
 <back>
  
 	<references title='Normative References'>
-			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.2119"?>
-			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.4627"?>
-			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.5322"?>
-			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6749"?>
-			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6750"?>
-			<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.8414"?>
+
+		<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.2046"?>
+		<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.2119"?>
+		<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.4627"?>
+		<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.5322"?>
+		<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6749"?>
+		<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6750"?>
+		<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6838"?>
+		<?rfc include="http://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.8414"?>
 
 			<reference anchor='OpenID.Core' target='https://openid.net/specs/openid-connect-core-1_0.html'>
 			<front>
