@@ -1630,6 +1630,7 @@
   <back>
     <references title="Normative References">
       <?rfc include="reference.RFC.2119"?>
+      <?rfc include="reference.RFC.6749"?>
       <?rfc include="reference.RFC.6750"?>
       <?rfc include="reference.RFC.7519"?> <!-- JWT -->
 
@@ -1640,8 +1641,6 @@
     </references>
     
     <references title="Informative References">
-
-      <?rfc include="reference.RFC.6749"?>
       <?rfc include='reference.RFC.8414'?> <!-- OAuth AS metadata -->
       <?rfc include="reference.RFC.7591"?> <!-- Client Registration -->
       <?rfc include="reference.RFC.7231"?>
