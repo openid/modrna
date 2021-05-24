@@ -1056,6 +1056,9 @@
             If the Client is registered in Ping mode, the OpenID Provider will send an HTTP POST Request
             to the <xref target="backchannel_client_notification_endpoint" format="title"/> after a successful or
             failed end-user authentication.
+            A Ping callback does not need to be sent for an expired <spanx style="verb">auth_req_id</spanx>
+            because the Client is already aware of the transaction lifetime via the <spanx style="verb">expires_in</spanx>
+            authentication request acknowledgement parameter.
           </t>
           <t>
             In this mode the OP sends the <spanx style="verb">client_notification_token</spanx> as a bearer token in the Authorization header field and sends only the auth_req_id in the body of the request. The request uses the application/json media type.
@@ -1856,6 +1859,7 @@
           <t>Note in security considerations that the push mode doesn't work with the standardized PoP token issuance methods.</t>
           <t>Update login_hint_token example to align with change in subject identifiers draft where "subject_type" is now "format".</t>
           <t>Move 6749 to normative</t>
+          <t>Clarify that a Ping notification isn't necessarily sent if the whole transaction expires</t>
         </list>
       </t>
     </section>
