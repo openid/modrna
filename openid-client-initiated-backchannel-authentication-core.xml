@@ -438,6 +438,25 @@
         +--------+                                               +--------+
         </artwork>
       </figure>
+
+
+    <list style="hanging">
+		      <t hangText="Sender Constrained Tokens in Push Mode">
+            Any sender constraining method that relies on the Client presenting key material (i.e a certificate or a public key) 
+            at the Token Endpoint can be adapted to work with CIBA. For example, <xref target="RFC8705">RFC8705: 
+            OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</xref> describes how 
+            access tokens can be bound to a TLS client certificate. In standard OAuth 2.0 flows 
+            this binding occurs when the token is retrieved from the Token Endpoint. In CIBA Push Mode tokens are 
+            not retrieved from the Token Endpoint, however tokens can be bound to the key material (e.g. client certificate)
+            presented at the Backchannel Authentication Endpoint. OPs who wish to implement 
+            this functionality should keep some record of the key material that was presented at the 
+            Backchannel Authentication Endpoint (e.g. the SHA-256 Thumbprint) when the CIBA flow is initiated. 
+            When issuing the tokens via Push Mode the OP should bind the tokens to the key material that was 
+            presented at the Backchannel Authentication Endpoint.
+          </t>
+
+      </list>
+
     </section>
 
     <section title='Example Use Cases'>
@@ -1432,19 +1451,11 @@
         delivered directly to the Client at its Client Notification Endpoint. Implementers should ensure that appropriate
         security controls are in place for this endpoint and its registration with the OP. CIBA requires that a hash of 
         the access token, a hash of the refresh token and the auth_req_id itself are included in the ID Token when the Push 
-        mode is used. This allows the Client to verify that the values in the Push Callback have not been tampered with.                
+        mode is used. This allows the Client to verify that the values in the Push Callback have not been tampered with. 
+        Implementers using push tokens should also consider issuing sender constrained access tokens to mitigate the risk 
+        of the tokens being intercepted.        
       </t>
-      <t>
-        OAuth 2.0 extensions that facilitate so called proof-of-possession (PoP) or sender-constrained tokens,
-        such as <xref target="RFC8705"/> or <xref target="I-D.ietf-oauth-dpop"/>,
-        work by way of the client presenting and proving possession of a
-        key when making a request to the token endpoint and the authorization server issuing tokens bound to that key.
-        CIBA's push mode cannot be used to acquire such PoP tokens in a standard and interoperable manner
-        because the normal method of issuing tokens via the token endpoint is bypassed. Implementations and deployments
-        that might require PoP tokens, such as those conforming to the recommendations in
-        <xref target="I-D.ietf-oauth-security-topics"/>, are therefore discouraged from using the push mode.
-
-      </t>
+     
       <t>
         In some scenarios it may be appropriate for the RP to pass metadata to the OP about the context of the 
         session it has with the user. For example the RP could send the geolocation of the consumption device and the
