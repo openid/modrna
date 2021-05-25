@@ -357,7 +357,7 @@
       </t>
     </section>
 
-   <section title='Poll, Ping and Push Modes'>
+   <section title="Poll, Ping and Push Modes">
 
       <t>
         This specification allows the Client to get the authentication result in three ways: poll, ping or push.
@@ -444,6 +444,7 @@
       </figure>
 
 
+    <t>
     <list style="hanging">
 		      <t hangText="Sender Constrained Tokens in Push Mode">
             Any sender constraining method that relies on the Client presenting key material (i.e a certificate or a public key) 
@@ -460,6 +461,7 @@
           </t>
 
       </list>
+      </t>
 
     </section>
 
