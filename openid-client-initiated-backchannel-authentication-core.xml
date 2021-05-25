@@ -186,6 +186,10 @@
         </t>
 		  </list>
       </t>
+      <t> 
+        This specification allows for some extensibility - profiles can be created that define additional 
+        parameters to be sent to, and received from the Backchannel Authentication Endpoint.
+      </t>
     </section>
    <section anchor="registration" title="Registration and Discovery Metadata">
    <t>
@@ -813,7 +817,7 @@
           </list>
         </t>
         <t>
-            OpenID Providers SHOULD ignore unrecognized request parameters.
+            OpenID Providers MUST ignore unrecognized request parameters.
         </t>          
         <t>
             If the OpenID Provider encounters any error, it MUST return an error response, per <xref target="auth_error_response"/>.
@@ -846,6 +850,9 @@
              </t>
           </list>
         </t>
+         <t>
+            Clients MUST ignore unrecognized response parameters.
+        </t>  
         <figure> 
           <preamble>The following is a non-normative example of an authentication response:
           </preamble>
@@ -1113,8 +1120,11 @@
 
           <t>
             For valid requests, the Client can now use the received <spanx style="verb">auth_req_id</spanx> to make a Token Request using the CIBA Grant Type to the Token Endpoint as described in <xref target="token_request" format="title"/>.
-
           </t>
+
+           <t>
+            Clients MUST ignore unrecognized request parameters.
+          </t>   
        
       </section>
 
@@ -1220,7 +1230,8 @@
             </artwork>
           </figure>
           <t>
-          </t>
+            Clients MUST ignore unrecognized request parameters.
+          </t>  
 
         </section>
       
