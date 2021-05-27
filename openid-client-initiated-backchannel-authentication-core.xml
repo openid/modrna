@@ -379,23 +379,23 @@
         CIBA Poll Mode is illustrated in the following diagram:
         </preamble>
         <artwork>
-        +--------+                                               +--------+
-        |        |                                               |        |
-        |        |&lt;---(1) CIBA Request--------------------------&gt;|        |
-        |        |                                               |        |
-        |        |  +--------+                                   |        |
-        |        |  |        |                                   |        |
-        | Client |  |   AD   |&lt;--(2) User interactions----------&gt;|   OP   |
-        |        |  |        |                                   |        |
-        |        |  +--------+                                   |        |
-        |        |                                               |        |
-        |        |----(3a) CIBA Polling Request-----------------&gt;|        |
-        |        |&lt;---(3b) CIBA Polling Response-----------------|        |
-        |        |                ...                            |        |
-        |        |----(3a) CIBA Polling Request-----------------&gt;|        |
-        |        |&lt;---(3b) CIBA Polling Response-----------------|        |
-        |        |                                               |        |
-        +--------+                                               +--------+
+  +--------+                                           +--------+
+  |        |                                           |        |
+  |        |&lt;---(1) CIBA Request----------------------&gt;|        |
+  |        |                                           |        |
+  |        |  +--------+                               |        |
+  |        |  |        |                               |        |
+  | Client |  |   AD   |&lt;--(2) User interactions------&gt;|   OP   |
+  |        |  |        |                               |        |
+  |        |  +--------+                               |        |
+  |        |                                           |        |
+  |        |----(3a) CIBA Polling Request-------------&gt;|        |
+  |        |&lt;---(3b) CIBA Polling Response-------------|        |
+  |        |                ...                        |        |
+  |        |----(3a) CIBA Polling Request-------------&gt;|        |
+  |        |&lt;---(3b) CIBA Polling Response-------------|        |
+  |        |                                           |        |
+  +--------+                                           +--------+
         </artwork>
       </figure>
 
@@ -404,21 +404,21 @@
         CIBA Ping Mode is illustrated in the following diagram:
         </preamble>
         <artwork>
-        +--------+                                               +--------+
-        |        |                                               |        |
-        |        |&lt;---(1) CIBA Request--------------------------&gt;|        |
-        |        |                                               |        |
-        |        |  +--------+                                   |        |
-        |        |  |        |                                   |        |
-        | Client |  |  AD    |&lt;--(2) User interactions----------&gt;|   OP   |
-        |        |  |        |                                   |        |
-        |        |  +--------+                                   |        |
-        |        |                                               |        |
-        |        |&lt;---(3) CIBA Ping Callback---------------------|        |
-        |        |                                               |        |
-        |        |----(4a) CIBA Token Request-------------------&gt;|        |
-        |        |&lt;---(4b) CIBA Token Response-------------------|        |
-        +--------+                                               +--------+
+  +--------+                                           +--------+
+  |        |                                           |        |
+  |        |&lt;---(1) CIBA Request----------------------&gt;|        |
+  |        |                                           |        |
+  |        |  +--------+                               |        |
+  |        |  |        |                               |        |
+  | Client |  |  AD    |&lt;---(2) User interactions-----&gt;|   OP   |
+  |        |  |        |                               |        |
+  |        |  +--------+                               |        |
+  |        |                                           |        |
+  |        |&lt;---(3) CIBA Ping Callback-----------------|        |
+  |        |                                           |        |
+  |        |----(4a) CIBA Token Request---------------&gt;|        |
+  |        |&lt;---(4b) CIBA Token Response---------------|        |
+  +--------+                                           +--------+
         </artwork>
       </figure>
 
@@ -427,19 +427,19 @@
         CIBA Push Mode is illustrated in the following diagram:
         </preamble>
         <artwork>
-        +--------+                                               +--------+
-        |        |                                               |        |
-        |        |&lt;---(1) CIBA Request--------------------------&gt;|        |
-        |        |                                               |        |
-        |        |  +--------+                                   |        |
-        |        |  |        |                                   |        |
-        | Client |  |  AD    |&lt;--(2) User interactions----------&gt;|   OP   |
-        |        |  |        |                                   |        |
-        |        |  +--------+                                   |        |
-        |        |                                               |        |
-        |        |&lt;---(3) CIBA Push Callback---------------------|        |
-        |        |                                               |        |
-        +--------+                                               +--------+
+  +--------+                                           +--------+
+  |        |                                           |        |
+  |        |&lt;---(1) CIBA Request----------------------&gt;|        |
+  |        |                                           |        |
+  |        |  +--------+                               |        |
+  |        |  |        |                               |        |
+  | Client |  |  AD    |&lt;--(2) User interactions------&gt;|   OP   |
+  |        |  |        |                               |        |
+  |        |  +--------+                               |        |
+  |        |                                           |        |
+  |        |&lt;---(3) CIBA Push Callback-----------------|        |
+  |        |                                           |        |
+  +--------+                                           +--------+
         </artwork>
       </figure>
 
@@ -724,21 +724,21 @@
         </preamble>
         <artwork>
           <![CDATA[
-    {
-     "iss": "s6BhdRkqt3",
-     "aud": "https://server.example.com",
-     "exp": 1537820086,
-     "iat": 1537819486,
-     "nbf": 1537818886,
-     "jti": "4LTCqACC2ESC5BWCnN3j58EnA",
-     "scope": "openid email example-scope",
-     "client_notification_token": "8d67dc78-7faa-4d41-aabd-67707b374255",
-     "binding_message": "W4SCT",
-     "login_hint_token": "eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IkVTMjU2In0.
-       eyJzdWJfaWQiOnsiZm9ybWF0IjoicGhvbmUiLCJwaG9uZSI6IisxMzMwMjgxODA
-       wNCJ9fQ.GSqxJsFbIyojdfMBDv3MOyAplCViVkwQWzthCWuu9_gnKIqECZilwAN
-       t1HfIh3x3JFjaEq-5MZ_B3qeb11NAvg"
-    }
+ {
+  "iss": "s6BhdRkqt3",
+  "aud": "https://server.example.com",
+  "exp": 1537820086,
+  "iat": 1537819486,
+  "nbf": 1537818886,
+  "jti": "4LTCqACC2ESC5BWCnN3j58EnA",
+  "scope": "openid email example-scope",
+  "client_notification_token": "8d67dc78-7faa-4d41-aabd-67707b374255",
+  "binding_message": "W4SCT",
+  "login_hint_token": "eyJraWQiOiJsdGFjZXNidyIsImFsZyI6IkVTMjU2In0.
+    eyJzdWJfaWQiOnsiZm9ybWF0IjoicGhvbmUiLCJwaG9uZSI6IisxMzMwMjgxODA
+    wNCJ9fQ.GSqxJsFbIyojdfMBDv3MOyAplCViVkwQWzthCWuu9_gnKIqECZilwAN
+    t1HfIh3x3JFjaEq-5MZ_B3qeb11NAvg"
+ }
        ]]>
         </artwork>
       </figure>
