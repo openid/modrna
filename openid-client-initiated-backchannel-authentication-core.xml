@@ -1639,9 +1639,10 @@
       <section anchor="ClaimsReg" title="JSON Web Token Claims">
         <t>
           This specification makes no request of IANA with respect to the "JSON Web Token Claims" registry at
-          <xref target="IANA.JWT"/> established by <xref target="RFC7519"/>.
+          <xref target="IANA.JWT"/> established by <xref target="RFC7519"/>. The
           <eref target="https://tools.ietf.org/html/rfc7519#section-4.2">Public Claim Names</eref>
-          were used for the auth_req_id and refresh token hash in the ID Token in <xref target="successful_token_push"/>
+          <spanx style="verb">urn:openid:params:jwt:claim:auth_req_id</spanx> and <spanx style="verb">urn:openid:params:jwt:claim:rt_hash</spanx>
+          were used for the auth_req_id and refresh token hash respectively in <xref target="successful_token_push"/>
           in order to avoid further congestion of the registry with application-specific claims that are
           unlikely to be of general applicability.
           For a <xref target="signed_auth_request">Signed Authentication Request</xref>, where
