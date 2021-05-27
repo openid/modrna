@@ -21,7 +21,7 @@
   <?rfc sortrefs="yes"?>
   <?rfc strict="yes" ?>
   <?rfc iprnotified="no" ?>
-  <?rfc private="Draft" ?>
+  <?rfc private="Draft" ?>  
   
   <front>
     <title abbrev="CIBA">
@@ -1694,9 +1694,6 @@
           <date/>
         </front>
       </reference>
-
-      <?rfc include="reference.I-D.ietf-oauth-dpop.xml"?>
-      <?rfc include="reference.I-D.ietf-oauth-security-topics.xml"?>
 
     </references>
 
