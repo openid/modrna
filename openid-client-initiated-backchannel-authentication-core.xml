@@ -970,7 +970,7 @@
         </t>
 
         <t>
-          An OP in a meltdown type situation may return an HTTP 503 with a Retry-After response header as described in
+          An OP experiencing heavy load may return an HTTP 503 with a Retry-After response header as described in
           Section 7.1.3 of <xref target="RFC7231">HTTP/1.1</xref>. Clients should respect such headers and only retry 
           the token request after the time indicated in the header.
         </t>
