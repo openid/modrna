@@ -143,28 +143,9 @@
       <t>Client Initiated Backchannel Authentication (CIBA) enables a Client to initiate the authentication of an end-user 
         by means of out-of-band mechanisms. The <xref target="CIBA.Core">OpenID Connect Client Initiated Backchannel 
         Authentication Flow</xref> [CIBA Core] allows the Client to get the authentication result in three ways: poll, ping or push.
-        This profile supports all three modes, and in addition describes the manner in which tokens can be 
-        sender constrained when using push mode.
+        This profile supports all three modes.
       </t>
-      <t>
-        <list style="hanging">
-		      <t hangText="Sender Constrained Tokens in Push Mode">
-            Any sender constraining method that relies on the Client presenting key material (i.e a certificate or a public key) 
-            at the Token Endpoint can be adapted to work with CIBA. For example, <xref target="RFC8705">RFC8705: 
-            OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</xref> describes how 
-            access tokens can be bound to a TLS client certificate. In standard OAuth 2.0 flows 
-            this binding occurs when the token is retrieved from the Token Endpoint. In CIBA Push Mode tokens are 
-            not retrieved from the Token Endpoint, however tokens can be bound to 
-            the client certificate presented at the Backchannel Authentication Endpoint. OPs who wish to implement 
-            this functionality should keep some record of the client certifcate that was presented at the 
-            Backchannel Authentication Endpoint (e.g. the SHA-256 Thumbprint) when the CIBA flow is initiated. 
-            When issuing the tokens via Push Mode the OP should bind the tokens to the certificate that was 
-            presented at the Backchannel Authentication Endpoint. Both the "JWT Certificate Thumbprint 
-            Confirmation Method" and the "Confirmation Method for Token Introspection" described 
-            <xref target="RFC8705">RFC8705</xref> are applicable to CIBA Push Mode. 
-          </t>
-		  </list>
-      </t>
+      
       </section>
       <section anchor="use_cases" title="Examples of Use Cases">
         <t>The following use cases are non-normative examples to illustrate the usage of this specification.</t>
