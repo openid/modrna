@@ -13,7 +13,7 @@
   document and not a private document, as the private="..." declaration could
   be taken to indicate.
 -->
-<rfc category="std" docName="openid-client-initiated-backchannel-authentication-core-04" ipr="none">
+<rfc category="std" docName="openid-client-initiated-backchannel-authentication-core" ipr="none">
 
   <?rfc toc="yes" ?>
   <?rfc tocdepth="5" ?>
@@ -21,11 +21,11 @@
   <?rfc sortrefs="yes"?>
   <?rfc strict="yes" ?>
   <?rfc iprnotified="no" ?>
-  <?rfc private="Draft" ?>
-  
+  <?rfc private="Final" ?>
+
   <front>
     <title abbrev="CIBA">
-            OpenID Connect Client-Initiated Backchannel Authentication Flow - Core 1.0 draft-04</title>
+            OpenID Connect Client-Initiated Backchannel Authentication Flow - Core 1.0</title>
 
 
     <author fullname="Gonzalo Fernandez Rodriguez" initials="G." surname="Fernandez">
