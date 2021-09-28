@@ -146,22 +146,7 @@
         This profile supports all three modes.
       </t>
       
-      </section>
-      <section anchor="use_cases" title="Examples of Use Cases">
-        <t>The following use cases are non-normative examples to illustrate the usage of this specification.</t>
-        <t>
-          <list style="numbers">
-            <t>A call center agent wants to authenticate a caller. 
-            Using additional scopes like e.g. "profile" or "phone" the call center agent would get access to claims
-            about the user like "phone_number" and "phone_number_verified".
-            </t>
-            <t>
-              An IDP wants to offer the ability for its relying parties to request "step-up" authorisation via a decoupled device
-            </t>
-    
-          </list>
-        </t>
-      </section>
+      
     </section>
     <section anchor="auth_request" title="Authentication Request">
       <t>
