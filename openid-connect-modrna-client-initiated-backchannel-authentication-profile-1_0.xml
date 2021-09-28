@@ -14,7 +14,7 @@
   document and not a private document, as the private="..." declaration could
   be taken to indicate.
 -->
-<rfc category="std" docName="openid-connect-modrna-client-initiated-backchannel-authentication-profile-03" ipr="none">
+<rfc category="std" docName="openid-connect-modrna-client-initiated-backchannel-authentication-profile-04" ipr="none">
 
   <?rfc toc="yes" ?>
   <?rfc tocdepth="5" ?>
@@ -26,7 +26,7 @@
   
   <front>
     <title abbrev="MODRNA CIBA Profile">
-            MODRNA: Client Initiated Backchannel Authentication Profile 1.0 draft-03</title>
+            MODRNA: Client Initiated Backchannel Authentication Profile 1.0 draft-04</title>
 
 
     <author fullname="Gonzalo Fernandez Rodriguez" initials="G." surname="Fernandez">
@@ -64,7 +64,7 @@
       </address>
     </author>
 
-    <date day="30" month="April" year="2020"/>
+    <date day="28" month="September" year="2021"/>
     
     <workgroup>OpenID MODRNA Working Group</workgroup>
 
@@ -426,6 +426,11 @@
           <t>Updated reference section with CIBA Core and MODRNA spec. and added the references throughout the spec.</t>
           <t>Added Overview section and included examples of use cases.</t>
           <t>Removed ping mode based on initial version of CIBA.</t>
+        </list>
+      </t>
+      <t>-04 
+        <list style='symbols'>
+          <t>Removed text around push mode as this was incorporated into the core profile</t>
         </list>
       </t>
     </section>
