@@ -189,10 +189,8 @@
 
     <section anchor="security_considerations" title="Security Considerations">
       <t>
-       Implementers should be aware that push mode has a different security model to standard 
-       OAuth 2.0 flows, i.e. tokens are pushed to the RP rather than being retrieved from the 
-       Token Endpoint. Implementers should consider issuing sender constrained access tokens 
-       to mitigate the risk of the tokens being intercepted.
+       All of the security considerations of the <xref target="CIBA.Core">OpenID Connect 
+       Client Initiated Backchannel Authentication Flow</xref> [CIBA Core] apply to this profile.
       </t>
 
     </section>
