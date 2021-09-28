@@ -142,50 +142,11 @@
    <section anchor="overview" title="Overview">
       <t>Client Initiated Backchannel Authentication (CIBA) enables a Client to initiate the authentication of an end-user 
         by means of out-of-band mechanisms. The <xref target="CIBA.Core">OpenID Connect Client Initiated Backchannel 
-        Authentication Flow</xref> [CIBA Core] defines three ways to deliver the tokens and step 3 will cover the requirements 
-        for this profile.
+        Authentication Flow</xref> [CIBA Core] allows the Client to get the authentication result in three ways: poll, ping or push.
+        This profile supports all three modes.
       </t>
-      <t>
-      <list style="numbers">
-		    <t>
-          The Client shall make an "HTTP POST" request to the Backchannel Authentication Endpoint to ask for end-user
-          authentication. 
-		    </t>
-		    <t>
-          The OP will respond immediately with a unique identifier that identifies that authentication while it tries 
-          to authenticate the user in the background. 
-		    </t>
-		    <t>
-          The Client will receive the ID Token, Access Token and optionally Refresh Token by means of either the Poll or 
-          Push modes. This choice MUST be established by the Client at registration time.
-          <list style="hanging">
-           <t hangText="Poll Mode">
-              When configured in Poll mode, the Client will poll the token endpoint to get a response with the tokens. 
-            </t>
-            <t hangText="Push Mode">
-              When configured in Push mode, the OP will send a request with the tokens to a callback URI previously
-              registered by the Client.
-            </t>
-
-          </list>
-        </t>
-		  </list>
-      </t>
-      <section anchor="use_cases" title="Examples of Use Cases">
-        <t>The following use cases are non-normative examples to illustrate the usage of this specification.</t>
-        <t>
-          <list style="numbers">
-            <t>A call center agent wants to authenticate a caller. 
-            Using additional scopes like e.g. "profile" or "phone" the call center agent would get access to claims
-            about the user like "phone_number" and "phone_number_verified".
-            </t>
-            <t>
-              An IDP wants to offer the ability for its relying parties to request "step-up" authorisation via a decoupled device
-            </t>
-    
-          </list>
-        </t>
-      </section>
+      
+      
     </section>
     <section anchor="auth_request" title="Authentication Request">
       <t>
@@ -213,10 +174,8 @@
 
     <section anchor="security_considerations" title="Security Considerations">
       <t>
-       While this profile suports CIBA push mode, implementers should only implement that mode if 
-       the constraints of an environment require it, e.g. high latency environments. Poll mode 
-       is preferred as this method of token delivery is the same as other OAuth 2.0  
-       based flows, and therefore more likely to have had appropriate security review. 
+       All of the security considerations of the <xref target="CIBA.Core">OpenID Connect 
+       Client Initiated Backchannel Authentication Flow</xref> [CIBA Core] apply to this profile.
       </t>
 
     </section>
@@ -284,8 +243,6 @@
         </front>
       </reference>
 
-      <?rfc include="reference.I-D.draft-ietf-oauth-mtls-12"?>
-
     </references>
     
     <references title="Informative References">
@@ -293,6 +250,7 @@
       <?rfc include="reference.RFC.6749"?>
       <?rfc include='reference.RFC.8414'?> <!-- OAuth AS metadata -->
       <?rfc include="reference.RFC.7591"?> <!-- Client Registration -->
+      <?rfc include="reference.RFC.8705"?> <!-- Mutual TLS -->
 
       <?rfc include="reference.I-D.draft-ietf-oauth-device-flow-13"?>
 
