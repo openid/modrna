@@ -200,11 +200,9 @@
   <back>
     <references title="Normative References">
       <?rfc include="reference.RFC.2119"?>
-      <?rfc include="reference.RFC.6750"?>
-      <?rfc include="reference.RFC.7519"?> <!-- JWT -->
+      <?rfc include="reference.RFC.6749"?>
 
       &OpenID.Core;
-      &OpenID.Registration;
 
       <reference anchor="CIBA.Core"
                  target="https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html">
@@ -246,15 +244,6 @@
     </references>
     
     <references title="Informative References">
-
-      <?rfc include="reference.RFC.6749"?>
-      <?rfc include='reference.RFC.8414'?> <!-- OAuth AS metadata -->
-      <?rfc include="reference.RFC.7591"?> <!-- Client Registration -->
-      <?rfc include="reference.RFC.8705"?> <!-- Mutual TLS -->
-
-      <?rfc include="reference.I-D.draft-ietf-oauth-device-flow-13"?>
-
-      
 
       <reference anchor="ETSI102204" target="https://www.etsi.org/deliver/etsi_ts/102200_102299/102204/01.01.04_60/ts_102204v010104p.pdf">
         <front>
