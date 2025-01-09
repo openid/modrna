@@ -504,12 +504,9 @@
           The Client MUST authenticate to the Backchannel Authentication Endpoint using the authentication method registered for its 
           client_id, such as the authentication methods from Section 9 of <xref target="OpenID.Core"/> or authentication methods
           defined by extension in other specifications.
-          Note that there's some potential ambiguity around the appropriate audience value to use when JWT client assertion
-          based authentication is employed. To address that ambiguity
-          the Issuer Identifier of the OP SHOULD be used as the value of the audience.
-          To facilitate interoperability, the OP MUST accept its Issuer Identifier,
-          Token Endpoint URL, or Backchannel Authentication Endpoint URL as values that identify it as an intended
-          audience.
+          
+          When JWT client assertion based authentication is employed, the OP MUST verify that it is the sole audience for the token. 
+          The Audience value MUST be the OP's Issuer Identifier passed as a string, and not a single-element array.
         </t>
         <t>
           An authentication request is composed of the following parameters and MAY contain additional parameters defined by extension or profile:
