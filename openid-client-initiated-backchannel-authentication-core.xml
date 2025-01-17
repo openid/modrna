@@ -25,7 +25,7 @@
 
   <front>
     <title abbrev="CIBA">
-            OpenID Connect Client-Initiated Backchannel Authentication Flow - Core 1.0</title>
+            OpenID Connect Client-Initiated Backchannel Authentication Flow - Core 1.0 incorporating errata set 1</title>
 
 
     <author fullname="Gonzalo Fernandez Rodriguez" initials="G." surname="Fernandez">
