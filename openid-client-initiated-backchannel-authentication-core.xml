@@ -25,7 +25,7 @@
 
   <front>
     <title abbrev="CIBA">
-            OpenID Connect Client-Initiated Backchannel Authentication Flow - Core 1.0</title>
+            OpenID Connect Client-Initiated Backchannel Authentication Flow - Core 1.0 incorporating errata set 1</title>
 
 
     <author fullname="Gonzalo Fernandez Rodriguez" initials="G." surname="Fernandez">
@@ -504,12 +504,9 @@
           The Client MUST authenticate to the Backchannel Authentication Endpoint using the authentication method registered for its 
           client_id, such as the authentication methods from Section 9 of <xref target="OpenID.Core"/> or authentication methods
           defined by extension in other specifications.
-          Note that there's some potential ambiguity around the appropriate audience value to use when JWT client assertion
-          based authentication is employed. To address that ambiguity
-          the Issuer Identifier of the OP SHOULD be used as the value of the audience.
-          To facilitate interoperability, the OP MUST accept its Issuer Identifier,
-          Token Endpoint URL, or Backchannel Authentication Endpoint URL as values that identify it as an intended
-          audience.
+          
+          If the Client authenticates using a client assertion as described in Section 4.2 of <xref target="RFC7521"/>, the OP MUST verify 
+          that it is the sole audience of the assertion, with the issuer identifier <xref target="RFC8414"/> of the OP as its sole value.
         </t>
         <t>
           An authentication request is composed of the following parameters and MAY contain additional parameters defined by extension or profile:
@@ -1672,6 +1669,7 @@
 
       <?rfc include='reference.RFC.8414.xml'?> <!-- OAuth AS metadata -->
       <?rfc include="reference.RFC.7591.xml"?> <!-- Client Registration -->
+      <?rfc include="reference.RFC.7521.xml"?>
       <?rfc include="reference.RFC.7231.xml"?>
 
       <?rfc include="reference.RFC.8628.xml"?>
