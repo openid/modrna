@@ -12,7 +12,7 @@
   document and not a private document, as the private="..." declaration could
   be taken to indicate.
 -->
-<rfc category="std" docName="openid-client-initiated-backchannel-authentication-core" ipr="none" xmlns:xi="http://www.w3.org/2001/XInclude">
+<rfc category="std" docName="openid-client-initiated-backchannel-authentication-core-1_0" ipr="none" xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <?rfc toc="yes" ?>
   <?rfc tocdepth="5" ?>
@@ -61,7 +61,7 @@
       </address>
     </author>
 
-    <date day="22" month="January" year="2025"/>
+    <date day="23" month="January" year="2025"/>
     
     <workgroup>OpenID Mobile Profile Working Group</workgroup>
 
