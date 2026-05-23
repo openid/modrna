@@ -69,7 +69,7 @@
       Mobile Connect scenario. Remark: Some of those user input identifier
       types may not identify a single user/device but may be sufficient to
       identify the right mobile operator. An example for this is the MNC/MCC
-      tuple (mobile network code/ mobile contry code) or the IP address
+      tuple (mobile network code/ mobile country code) or the IP address
       range.</t>
     </abstract>
   </front>
@@ -78,7 +78,7 @@
     <section anchor="Introduction" title="Introduction">
       <t>OpenID Connect Mobile Discovery Profile 1.0 is a profile of the <xref
       target="OpenID.Discovery">OpenID Connect Discovery 1.0</xref>
-      specification that stipulates how a OpenID Connect relying party (RP)
+      specification that stipulates how an OpenID Connect relying party (RP)
       can use mobile network specific identifiers to determine the
       OpenID OP authoritive for a certain mobile subscription.</t>
 
